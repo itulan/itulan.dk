@@ -1,0 +1,20 @@
+.circle-outline {
+    animation: border-pulsate 2s infinite;
+}
+
+@keyframes border-pulsate {
+    0% {
+        border-color: var(--color-white);
+        outline-color: var(--color-white);
+    }
+
+    50% {
+        border-color: rgba(255, 255, 255, 0.34);
+        outline-color: rgba(255, 255, 255, 0.34);
+    }
+
+    100% {
+        border-color: var(--color-white);
+        outline-color: var(--color-white);
+    }
+}
