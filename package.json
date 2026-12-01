@@ -1,5 +1,7 @@
 {
-    "name": "my-app",
+    "name": "itulan.dk",
+    "version": "2.0.0",
+    "private": true,
     "scripts": {
         "lint": "lint-staged",
         "dev": "vike dev",
