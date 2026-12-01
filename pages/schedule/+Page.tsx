@@ -10,13 +10,13 @@ export default function Page() {
   return (
     <div
       id="schedule"
-      className="mx-auto my-37.5 max-w-300 text-center max-[750px]:my-20 max-[750px]:p-3.75"
+      className="mx-auto my-37.5 flex max-w-300 flex-col items-center text-center max-[750px]:my-20 max-[750px]:p-3.75"
     >
       <h1 className="mb-8" data-aos="fade-up">
         {i18n.getI18nText("page.schedule.title", locale)}
       </h1>
       <Links.BoxedLink
-        className="mb-8"
+        className="mb-8 w-full max-w-fit"
         asButton
         pulse
         onClick={() => navigate("/tournaments")}
@@ -30,7 +30,7 @@ export default function Page() {
 
 function ScheduleTBA({ locale }: { locale: i18n.Locale }) {
   return (
-    <div className="flex flex-col text-center">
+    <div className="mx-auto my-37.5 flex max-w-300 flex-col text-center max-[750px]:my-20 max-[750px]:p-3.75">
       <h1 className="mb-8" data-aos="fade-up">
         {i18n.getI18nText("page.schedule.title", locale)}
       </h1>

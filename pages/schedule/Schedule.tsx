@@ -14,7 +14,7 @@ const scheduleItems = days.map((d) => {
 
 export default function Schedule() {
   return (
-    <div className="mx-auto my-0 flex max-w-275 grow basis-0 max-[995px]:max-w-7/10 max-[995px]:flex-col max-[770px]:max-w-95/100">
+    <div className="m-0 flex w-full max-w-275 grow basis-0 justify-between max-[995px]:max-w-7/10 max-[995px]:flex-col max-[770px]:max-w-95/100">
       {days.map((day) => (
         <ScheduleDay day={day} key={day} />
       ))}
