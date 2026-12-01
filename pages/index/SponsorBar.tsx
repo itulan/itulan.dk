@@ -1,6 +1,8 @@
 import { Links, config } from "@/index";
 
 export default function SponsorBar({ poweredBy }: { poweredBy: string }) {
+  if (config.sponsors.length === 0) return null;
+  
   return (
     <div data-aos="fade-right" data-aos-delay="200">
       <span>

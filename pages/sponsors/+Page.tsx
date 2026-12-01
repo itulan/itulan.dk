@@ -9,13 +9,15 @@ export default function Page() {
       </div>
 
       {/* Iterate over the list of sponsors */}
-      {config.sponsors.map((sponsor) => (
+      {config.sponsors.length !== 0 ? config.sponsors.map((sponsor) => (
         <Sponsor
           key={sponsor.id || sponsor.name}
           sponsor={sponsor}
           locale={locale}
         />
-      ))}
+      )) : <p>
+          No sponsors yet... could you be it?
+      </p>}
     </div>
   );
 }
