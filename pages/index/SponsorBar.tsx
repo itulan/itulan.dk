@@ -1,5 +1,4 @@
-import config from "@/config";
-import { BoxedLink } from "@/Links/BoxedLink";
+import { Links, config } from "@/index";
 
 export default function SponsorBar({ poweredBy }: { poweredBy: string }) {
   return (
@@ -23,13 +22,13 @@ function PrimarySponsor() {
   return config.sponsors
     .filter((s) => s.primary)
     .map((sponsor, index) => (
-      <BoxedLink newTab url={sponsor.link} key={index}>
+      <Links.BoxedLink newTab url={sponsor.link} key={index}>
         <img
           srcSet={sponsor.srcSet}
           alt={sponsor.alt}
           className="z-10 w-7/10 pb-8 max-[750px]:w-6/10"
         />
-      </BoxedLink>
+      </Links.BoxedLink>
     ));
 }
 

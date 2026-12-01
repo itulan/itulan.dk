@@ -1,5 +1,4 @@
-import { Circle, config, i18n, Links } from "@/index";
-import { useCustomPageContext } from "@/useCustomPageContext";
+import { Circle, config, i18n, Links, useCustomPageContext } from "@/index";
 
 import Floor2 from "@assets/img/tickets/floors/2_floor.png?w=200;400;600;800&format=webp&as=srcset&imagetools";
 import Floor3 from "@assets/img/tickets/floors/3_floor.png?w=200;400;600;800&format=webp&as=srcset&imagetools";
