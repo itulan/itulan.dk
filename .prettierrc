@@ -1,0 +1,12 @@
+{
+  "tabWidth": 2,
+  "plugins": ["prettier-plugin-organize-imports", "prettier-plugin-tailwindcss"],
+  "overrides": [
+    {
+      "files": ["package*json", "*.css"],
+      "options": {
+        "tabWidth": 4
+      }
+    }
+  ]
+}

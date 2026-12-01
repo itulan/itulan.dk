@@ -1,0 +1,153 @@
+import babel from "@rolldown/plugin-babel";
+import tailwindcss from "@tailwindcss/vite";
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import path from "node:path";
+import vike from "vike/plugin";
+import { defineConfig } from "vite";
+//import { adapter, analyzer } from "vite-bundle-analyzer"; // enable for analysis of the bundle size
+import { imagetools } from "vite-imagetools";
+import { VitePWA } from "vite-plugin-pwa";
+import Sitemap from "vite-plugin-sitemap";
+
+export default defineConfig({
+  plugins: [
+    react(),
+    babel({
+      presets: [reactCompilerPreset()],
+    }),
+    vike(),
+    imagetools(),
+    tailwindcss(),
+    Sitemap({
+      hostname: "https://itulan.dk",
+      changefreq: {
+        "/": "monthly",
+        "/gallery": "yearly",
+        "/information": "yearly",
+        "/partner": "yearly",
+        "/schedule": "monthly",
+        "/sponsors": "monthly",
+        "/tickets": "monthly",
+        "/tournaments": "monthly",
+      },
+      priority: {
+        "/": 1,
+        "/gallery": 0.1,
+        "/information": 0.3,
+        "/partner": 0.2,
+        "/schedule": 0.7,
+        "/sponsors": 0.3,
+        "/tickets": 0.7,
+        "/tournaments": 0.5,
+      },
+      i18n: {
+        defaultLanguage: "en-US",
+        includeDefaultLanguageInURL: false,
+        languages: ["en-US"],
+        strategy: "prefix_except_default",
+      },
+      generateRobotsTxt: true,
+      outDir: "dist/client",
+      dynamicRoutes: [
+        "/",
+        "/gallery",
+        "/gallery/tournaments",
+        "/gallery/vibes",
+        "/information",
+        "/partner",
+        "/schedule",
+        "/sponsors",
+        "/tickets",
+        "/tournaments",
+      ],
+    }),
+    VitePWA({
+      registerType: "autoUpdate",
+      injectRegister: null,
+      includeAssets: [
+        "pwa-64x64.png",
+        "pwa-192x192.png",
+        "pwa-512x512.png",
+        "web_thumbnail.jpeg",
+      ],
+      manifest: {
+        name: "ITU LAN",
+        short_name: "ITU LAN",
+        description:
+          "ITU LAN is a biannual LAN event hosted at the IT University of Copenhagen.",
+        theme_color: "#031d45",
+        background_color: "#031d45",
+        display: "standalone",
+        start_url: "/",
+        icons: [
+          {
+            src: "pwa-64x64.png",
+            sizes: "64x64",
+            type: "image/png",
+          },
+          {
+            src: "pwa-192x192.png",
+            sizes: "192x192",
+            type: "image/png",
+          },
+          {
+            src: "pwa-512x512.png",
+            sizes: "512x512",
+            type: "image/png",
+          },
+          {
+            src: "maskable-icon-512x512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "maskable",
+          },
+        ],
+      },
+      workbox: {
+        navigateFallback: null,
+        globPatterns: ["**/*.{js,css,ico,png,svg,webp,woff2,ttf}"],
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === "navigate",
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "vike-ssr-pages",
+              networkTimeoutSeconds: 3,
+              expiration: {
+                maxEntries: 50,
+                maxAgeSeconds: 60 * 60 * 24 * 7, // 7 days
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+          {
+            urlPattern: ({ url }) =>
+              url.pathname.endsWith("index.pageContext.json"),
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "vike-page-context",
+              networkTimeoutSeconds: 3,
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+        ],
+      },
+    }),
+    //adapter(analyzer()), // enable for analysis of the bundle size
+  ],
+  build: {
+    rolldownOptions: {
+      external: ["archive/**/*"],
+    },
+  },
+  resolve: {
+    alias: {
+      "@": path.resolve(import.meta.dirname, "components"),
+      "@assets": path.resolve(import.meta.dirname, "assets"),
+    },
+  },
+});

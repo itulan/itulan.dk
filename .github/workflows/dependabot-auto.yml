@@ -1,0 +1,52 @@
+name: Dependabot Auto-Label & Auto-Merge
+on: [pull_request]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  dependabot:
+    runs-on: ubuntu-latest
+    if: github.actor == 'dependabot[bot]'
+    steps:
+      - name: Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Label and auto-merge npm updates
+        if: steps.metadata.outputs.package-ecosystem == 'npm'
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
+          DEPENDENCY_GROUP: ${{ steps.metadata.outputs.dependency-group }}
+          DEPENDENCY_TYPE: ${{ steps.metadata.outputs.dependency-type }}
+        run: |
+          LABELS=()
+
+          # figure out which semver label to add
+          if [[ "$DEPENDENCY_GROUP" == patch-* || "$UPDATE_TYPE" == "version-update:semver-patch" ]]; then
+            LABELS+=("patch")
+          elif [[ "$DEPENDENCY_GROUP" == minor-* || "$UPDATE_TYPE" == "version-update:semver-minor" ]]; then
+            LABELS+=("minor")
+          elif [[ "$DEPENDENCY_GROUP" == "major-dev" || "$UPDATE_TYPE" == "version-update:semver-major" ]]; then
+            LABELS+=("major")
+          fi
+
+          # figure out if is dev or prod (label)
+          if [[ "$DEPENDENCY_GROUP" == *-prod || "$DEPENDENCY_TYPE" == "direct:production" ]]; then
+            LABELS+=("prod")
+          elif [[ "$DEPENDENCY_GROUP" == *-dev || "$DEPENDENCY_TYPE" == "direct:development" ]]; then
+            LABELS+=("dev")
+          fi
+
+          # apply said labels
+          for label in "${LABELS[@]}"; do
+            gh pr edit "$PR_URL" --add-label "$label"
+          done
+
+          # enable auto merge on all dependabot prs (requires a manual review from tech lead, but afterwards it'll be merged automatically)
+          gh pr merge --auto --squash "$PR_URL"

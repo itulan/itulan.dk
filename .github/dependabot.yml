@@ -1,0 +1,57 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "javascript"
+    schedule:
+      day: "monday"
+      interval: "weekly"
+    groups:
+      # major production updates are singular
+
+      # major development updates are grouped
+      major-dev:
+        dependency-type: "development"
+        applies-to: version-updates
+        update-types:
+          - "major"
+
+      # minor production updates are grouped
+      minor-prod:
+        dependency-type: "production"
+        applies-to: version-updates
+        update-types:
+          - "minor"
+
+      # minor development updates are grouped
+      minor-dev:
+        dependency-type: "development"
+        applies-to: version-updates
+        update-types:
+          - "minor"
+
+      # patch production updates are grouped
+      patch-prod:
+        dependency-type: "production"
+        applies-to: version-updates
+        update-types:
+          - "patch"
+
+      # patch development updates are grouped
+      patch-dev:
+        dependency-type: "development"
+        applies-to: version-updates
+        update-types:
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      day: "monday"
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "ci"
