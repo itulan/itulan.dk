@@ -1,10 +1,6 @@
 import { i18n } from "@/index";
 import classes from "./Sideways.module.css";
 
-function capitalizeFirstCharacter(str: string) {
-  return str.charAt(0).toLocaleUpperCase() + str.slice(1);
-}
-
 const days = ["friday", "saturday"] as const;
 
 const rawScheduleItems = i18n.getI18nText("common.tournaments.*");
@@ -29,11 +25,9 @@ export default function Schedule() {
 function ScheduleDay({ day }: { day: (typeof days)[number] }) {
   return (
     <div id={day} className="flex w-full flex-row max-[505px]:flex-col">
-      <div>
-        <h3
-          className={`${classes.sideways} mt-0 max-[505px]:mt-5 max-[505px]:mb-2.5 max-[505px]:text-left`}
-        >
-          {capitalizeFirstCharacter(day)}
+      <div className="mx-8 mt-0 max-[505px]:mt-5 max-[505px]:mb-2.5">
+        <h3 className={`${classes.sideways} m-0 max-[505px]:text-left`}>
+          {day}
         </h3>
       </div>
       <div className="flex flex-col text-left">
