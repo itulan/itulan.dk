@@ -7,7 +7,7 @@ const allSponsors = import.meta.glob("@assets/img/common/sponsor_logos/*/*", {
 }) as Record<string, string>;
 
 export type Tournament = ReturnType<
-  typeof i18n.getI18nText<"page.tournaments.tournamentCards.tournaments.*">
+  typeof i18n.getI18nText<"common.tournaments.*">
 >[number];
 export function Accordion({
   tournament,

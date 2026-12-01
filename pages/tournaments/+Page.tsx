@@ -31,7 +31,7 @@ export default function Page() {
 
 function PublishedTournaments({ locale }: { locale: i18n.Locale }) {
   const tournaments = i18n.getI18nText(
-    "page.tournaments.tournamentCards.tournaments.*",
+    "common.tournaments.*",
     locale,
   );
   // sort tournaments a-z

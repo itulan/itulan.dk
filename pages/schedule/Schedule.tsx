@@ -1,4 +1,4 @@
-import { config } from "@/index";
+import { i18n } from "@/index";
 import classes from "./Sideways.module.css";
 
 function capitalizeFirstCharacter(str: string) {
@@ -6,6 +6,15 @@ function capitalizeFirstCharacter(str: string) {
 }
 
 const days = ["friday", "saturday"] as const;
+
+const rawScheduleItems = i18n.getI18nText("common.tournaments.*");
+const scheduleItems = days.map((d) => {
+  return rawScheduleItems
+    .filter((t) => t.day === d)
+    .sort((a, b) => {
+      return a.startTime < b.startTime ? -1 : a.startTime > b.startTime ? 1 : 0;
+    });
+});
 
 export default function Schedule() {
   return (
@@ -28,8 +37,19 @@ function ScheduleDay({ day }: { day: (typeof days)[number] }) {
         </h3>
       </div>
       <div className="flex flex-col text-left">
-        {config.schedule[day].map((item, index) => (
-          <ScheduleDayItem item={item} key={index} />
+        {day === "friday" && (
+          <ScheduleDayItem
+            item={{
+              title: "Check-in",
+              start: "16.00",
+            }}
+          />
+        )}
+        {scheduleItems[days.indexOf(day)].map((item, index) => (
+          <ScheduleDayItem
+            item={{ ...item, start: item.startTime }}
+            key={index}
+          />
         ))}
       </div>
     </div>
@@ -39,7 +59,7 @@ function ScheduleDay({ day }: { day: (typeof days)[number] }) {
 function ScheduleDayItem({
   item,
 }: {
-  item: (typeof config.schedule)[string][number];
+  item: { start: string; title: string; location?: string };
 }) {
   return (
     <div>
