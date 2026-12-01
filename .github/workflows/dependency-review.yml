@@ -11,8 +11,9 @@ jobs:
       - name: "Checkout Repository"
         uses: actions/checkout@v6
       - name: Dependency Review
-        uses: actions/dependency-review-action@v4
+        uses: actions/dependency-review-action@v5
         with:
           fail-on-severity: moderate
           fail-on-scopes: runtime
+          show-patched-versions: true
           allow-licenses: MIT, MIT-0, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD, CC0-1.0, CC-BY-3.0, CC-BY-4.0, Unlicense, Zlib, BlueOak-1.0.0, MPL-2.0
