@@ -8,6 +8,7 @@
         "prebuild": "npx lint-staged",
         "build": "vike build",
         "preview": "vike build && vike preview",
+        "analyze": "ANALYZE_BUNDLE=true vike build",
         "prepare": "husky install"
     },
     "dependencies": {

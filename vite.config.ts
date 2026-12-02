@@ -4,10 +4,15 @@ import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import path from "node:path";
 import vike from "vike/plugin";
 import { defineConfig } from "vite";
-//import { adapter, analyzer } from "vite-bundle-analyzer"; // enable for analysis of the bundle size
+import { adapter, analyzer } from "vite-bundle-analyzer";
 import { imagetools } from "vite-imagetools";
 import { VitePWA } from "vite-plugin-pwa";
 import Sitemap from "vite-plugin-sitemap";
+
+const production = process.env.NODE_ENV?.toLowerCase() === "production";
+const analyze =
+  process.env.ANALYZE_BUNDLE !== undefined &&
+  process.env.ANALYZE_BUNDLE.toLowerCase() !== "false";
 
 export default defineConfig({
   plugins: [
@@ -137,9 +142,20 @@ export default defineConfig({
         ],
       },
     }),
-    //adapter(analyzer()), // enable for analysis of the bundle size
+    analyze
+      ? adapter(
+          analyzer({
+            analyzerMode: "static",
+          }),
+        )
+      : undefined,
   ],
   build: {
+    minify: production ? "oxc" : false,
+    sourcemap: production,
+    license: {
+      fileName: ".licenses.json",
+    },
     rolldownOptions: {
       external: ["archive/**/*"],
     },
