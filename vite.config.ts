@@ -152,10 +152,13 @@ export default defineConfig({
         "pwa-512x512.png",
         "web_thumbnail.jpeg",
       ],
+      devOptions: {
+        enabled: true,
+      },
       generateSW: {
         navigateFallback: null,
         globDirectory: "dist/client",
-        globPatterns: ["**/*.{js,css,ico,png,svg,webp,woff2,ttf}"],
+        globPatterns: ["assets/**/*.{js,css,png,jpg,jpeg,svg,webp}", "*.{js,ico,png,jpg,jpeg,svg,webp,webmanifest}"],
         runtimeCaching: [
           {
             urlPattern: ({ request }) => request.mode === "navigate",

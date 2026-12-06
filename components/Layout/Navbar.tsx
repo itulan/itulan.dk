@@ -8,7 +8,7 @@ import {
 import { useState } from "react";
 
 import "@assets/css/hamburgers.css";
-import navbarLogo from "@assets/img/common/navbar_logo2.png";
+import navbarLogo from "@assets/img/common/navbar_logo2.png?format=webp&imagetools";
 import {
   DiscordLogoIcon,
   FacebookLogoIcon,

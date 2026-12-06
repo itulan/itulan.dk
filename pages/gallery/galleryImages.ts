@@ -3,6 +3,9 @@ const galleryFiles = import.meta.glob(
   {
     eager: true,
     import: "default",
+    query: {
+      format: "webp",
+    },
   },
 ) as Record<string, string>;
 

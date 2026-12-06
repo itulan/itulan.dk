@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <header
       className={
-        'relative top-0 left-0 isolate m-auto box-border h-screen min-h-screen w-full max-w-full bg-[url("@assets/img/home/home_background_honeycomb_compressed.jpg")] bg-cover object-cover px-4 text-center **:box-border max-[850px]:h-[initial] max-[850px]:items-end'
+        'relative top-0 left-0 isolate m-auto box-border h-screen min-h-screen w-full max-w-full bg-[url("@assets/img/home/home_background_honeycomb_compressed.jpg?format=webp")] bg-cover object-cover px-4 text-center **:box-border max-[850px]:h-[initial] max-[850px]:items-end'
       }
     >
       <div className="flex h-screen flex-col items-center justify-center text-white *:max-w-200 *:not-first:mt-5 max-[750px]:pt-16">

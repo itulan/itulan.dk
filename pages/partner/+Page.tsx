@@ -15,7 +15,7 @@ export default function Page() {
       >
         <div
           className={
-            'w-full overflow-hidden bg-[url("../assets/img/partner/cover.png")] bg-cover bg-center max-[750px]:h-75 max-[750px]:w-[initial]'
+            'w-full overflow-hidden bg-[url("../assets/img/partner/cover.png?format=webp")] bg-cover bg-center max-[750px]:h-75 max-[750px]:w-[initial]'
           }
         ></div>
         <div className="pl-7.5 text-left tracking-normal max-[750px]:pl-[initial]">
