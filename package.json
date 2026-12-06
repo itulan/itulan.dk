@@ -3,7 +3,7 @@
     "version": "2.0.0",
     "private": true,
     "scripts": {
-        "lint": "lint-staged",
+        "lint": "tsc && lint-staged",
         "dev": "vike dev",
         "prebuild": "npx lint-staged",
         "build": "vike build",

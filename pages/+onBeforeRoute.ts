@@ -23,7 +23,7 @@ function extractLocale(url: PageContext["urlParsed"]) {
   //  /de-DE/film/42 => de-DE
   const locale = pathname.split("/")[1];
 
-  if (!(locale in validLocales)) {
+  if (!(validLocales as string[]).includes(locale)) {
     // not valid locale? -> return default-locale
     return { locale: defaultLocale, urlWithoutLocale: url.href };
   }

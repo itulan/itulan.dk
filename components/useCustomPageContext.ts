@@ -4,6 +4,7 @@ import type { Locale } from "./i18n";
 
 export type CustomPageContext = PageContext & {
   locale: Locale;
+  urlLogical: string;
 };
 
 export function useCustomPageContext() {

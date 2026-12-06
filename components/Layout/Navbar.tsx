@@ -1,4 +1,10 @@
-import { config, CustomPageContext, i18n, useCustomPageContext } from "@/index";
+import {
+  config,
+  CustomPageContext,
+  i18n,
+  Links,
+  useCustomPageContext,
+} from "@/index";
 import { useState } from "react";
 
 import "@assets/css/hamburgers.css";
@@ -61,7 +67,7 @@ export function Navbar() {
     >
       {/* Left: Brand Logo */}
       <div className="flex items-center">
-        <a
+        <Links.Link
           href="/"
           tabIndex={1}
           onClick={closeMenu}
@@ -73,7 +79,7 @@ export function Navbar() {
             className="h-7.5 w-auto"
             loading="lazy"
           />
-        </a>
+        </Links.Link>
       </div>
 
       {/* Right (Mobile): Hamburger Button */}
@@ -120,7 +126,7 @@ export function Navbar() {
                   id={`link-${route.id}`}
                   className="w-full min-w-fit text-center xl:w-min"
                 >
-                  <a
+                  <Links.Link
                     href={route.path}
                     onClick={closeMenu}
                     className={`group mx-auto justify-center text-white no-underline hover:bg-transparent focus:bg-transparent active:bg-transparent! xl:mx-2 ${
@@ -130,7 +136,7 @@ export function Navbar() {
                     <span className="font-retro group-hover:text-secondary relative text-[2rem] leading-none tracking-[2px] uppercase duration-200 motion-safe:transition-all max-xl:group-hover:italic max-xl:group-hover:[text-shadow:4px_4px_0px_#000000] xl:text-[14px] xl:tracking-normal xl:after:absolute xl:after:right-0 xl:after:bottom-0 xl:after:left-0 xl:after:m-auto xl:after:h-0.5 xl:after:w-0 xl:after:bg-white xl:after:duration-200 xl:after:content-[''] motion-safe:xl:after:transition-all">
                       {route.name}
                     </span>
-                  </a>
+                  </Links.Link>
                 </li>
               );
             })}

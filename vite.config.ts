@@ -13,8 +13,14 @@ const production = process.env.NODE_ENV?.toLowerCase() === "production";
 const analyze =
   process.env.ANALYZE_BUNDLE !== undefined &&
   process.env.ANALYZE_BUNDLE.toLowerCase() !== "false";
+const rawBase = process.env.BASE_URL || "/";
+const baseWithTrail = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
+const baseWithOutTrail = rawBase.endsWith("/")
+  ? rawBase.slice(0, rawBase.length - 1)
+  : rawBase;
 
 export default defineConfig({
+  base: baseWithTrail,
   plugins: [
     react(),
     babel({
@@ -24,7 +30,7 @@ export default defineConfig({
     imagetools(),
     tailwindcss(),
     Sitemap({
-      hostname: "https://itulan.dk",
+      basePath: baseWithOutTrail,
       changefreq: {
         "/": "monthly",
         "/gallery": "yearly",
@@ -48,7 +54,7 @@ export default defineConfig({
       i18n: {
         defaultLanguage: "en-US",
         includeDefaultLanguageInURL: false,
-        languages: ["en-US"],
+        languages: ["en-US", "da-DK"],
         strategy: "prefix_except_default",
       },
       generateRobotsTxt: true,
@@ -83,7 +89,7 @@ export default defineConfig({
         theme_color: "#031d45",
         background_color: "#031d45",
         display: "standalone",
-        start_url: "/",
+        start_url: baseWithTrail,
         icons: [
           {
             src: "pwa-64x64.png",
