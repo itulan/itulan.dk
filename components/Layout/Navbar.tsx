@@ -9,8 +9,10 @@ import { useState } from "react";
 
 import "@assets/css/hamburgers.css";
 import navbarLogo from "@assets/img/common/navbar_logo2.png";
-import discordIcon from "@assets/img/common/socialmedia/discord_icon.svg";
-import facebookIcon from "@assets/img/common/socialmedia/facebook_icon.svg";
+import {
+  DiscordLogoIcon,
+  FacebookLogoIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import { LanguageSelector } from "./LanguageSelector";
 
 export function Navbar() {
@@ -153,11 +155,10 @@ export function Navbar() {
                   rel="noopener noreferrer"
                   className="group mx-5 p-2 hover:bg-transparent focus:bg-transparent xl:mx-1.25"
                 >
-                  <img
+                  <DiscordLogoIcon
                     alt="Discord logo"
-                    src={discordIcon}
-                    className="h-6.25 w-auto duration-200 group-hover:scale-[1.4] group-hover:filter-[invert(34%)_sepia(90%)_saturate(5228%)_hue-rotate(276deg)_brightness(98%)_contrast(101%)] motion-safe:transition-all"
-                    loading="lazy"
+                    size={25}
+                    className="duration-200 group-hover:scale-[1.4] group-hover:filter-[invert(34%)_sepia(90%)_saturate(5228%)_hue-rotate(276deg)_brightness(98%)_contrast(101%)] motion-safe:transition-all"
                   />
                 </a>
               </li>
@@ -170,11 +171,10 @@ export function Navbar() {
                   rel="noopener noreferrer"
                   className="group mx-5 p-2 hover:bg-transparent focus:bg-transparent xl:mx-1.25"
                 >
-                  <img
+                  <FacebookLogoIcon
                     alt="Facebook logo"
-                    src={facebookIcon}
-                    className="h-6.25 w-auto duration-200 group-hover:scale-[1.4] group-hover:filter-[invert(34%)_sepia(90%)_saturate(5228%)_hue-rotate(276deg)_brightness(98%)_contrast(101%)] motion-safe:transition-all"
-                    loading="lazy"
+                    size={25}
+                    className="duration-200 group-hover:scale-[1.4] group-hover:filter-[invert(34%)_sepia(90%)_saturate(5228%)_hue-rotate(276deg)_brightness(98%)_contrast(101%)] motion-safe:transition-all"
                   />
                 </a>
               </li>

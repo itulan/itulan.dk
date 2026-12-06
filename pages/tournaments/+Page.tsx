@@ -1,6 +1,6 @@
 import { config, i18n, useCustomPageContext } from "@/index";
 
-import Hand from "@assets/img/common/finger-down.svg";
+import { HandPointingIcon } from "@phosphor-icons/react/dist/ssr";
 import { Accordion } from "./Accordion";
 import classes from "./Hand.module.css";
 
@@ -44,10 +44,10 @@ function PublishedTournaments({ locale }: { locale: i18n.Locale }) {
         <em>{i18n.getI18nText("page.tournaments.clickAndRegister", locale)}</em>
       </small>
       <br />
-      <img
+      <img />
+      <HandPointingIcon
+        size={25}
         className={`${classes.hand} mx-0 my-2.5`}
-        width="25px"
-        src={Hand}
         alt="Finger pointing down"
       />
       <div className="mt-5">
