@@ -62,7 +62,7 @@ const robots = [
   },
 ].flatMap((path) => {
   const arr = [];
-  for (const userAgent in path.userAgent) {
+  for (const userAgent of path.userAgent) {
     arr.push({ userAgent, allow: path.allow, disallow: path.disallow });
   }
   return arr;
