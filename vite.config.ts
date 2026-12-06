@@ -19,6 +19,50 @@ const baseWithOutTrail = rawBase.endsWith("/")
   ? rawBase.slice(0, rawBase.length - 1)
   : rawBase;
 
+const robots = [
+  {
+    userAgent: ["Googlebot", "Bingbot", "Applebot", "DuckDuckBot", "Slurp"],
+    allow: ["/"],
+  },
+  // allow AI to SEARCH site, not train from the data
+  {
+    userAgent: [
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "Claude-SearchBot",
+      "Claude-User",
+      "PerplexityBot",
+      "Perplexity-User",
+    ],
+    allow: ["/"],
+  },
+  // specifically disallow training on our website
+  {
+    userAgent: [
+      "GPTBot",
+      "ClaudeBot",
+      "Meta-ExternalAgent",
+      "Amazonbot",
+      "Bytespider",
+      "cohere-ai",
+      "Google-Extended",
+      "Applebot-Extended",
+    ],
+    disallow: ["/"],
+  },
+  // deny-by-default any unknown SEO robot
+  {
+    userAgent: ["*"],
+    disallow: ["/"],
+  },
+].flatMap((path) => {
+  const arr = [];
+  for (const userAgent in path.userAgent) {
+    arr.push({ userAgent, allow: path.allow, disallow: path.disallow });
+  }
+  return arr;
+});
+
 export default defineConfig({
   base: baseWithTrail,
   plugins: [
@@ -58,6 +102,7 @@ export default defineConfig({
         strategy: "prefix_except_default",
       },
       generateRobotsTxt: true,
+      robots,
       outDir: "dist/client",
       dynamicRoutes: [
         "/",
