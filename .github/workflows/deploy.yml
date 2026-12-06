@@ -26,8 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          BASE_PATH: ${steps.pages.outputs.base_path}
-          HOST_NAME: ${steps.pages.outputs.origin}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          HOST_NAME: ${{ steps.pages.outputs.origin }}
           NODE_ENV: production
 
       - name: Upload pages artifact
