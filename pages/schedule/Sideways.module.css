@@ -1,10 +1,10 @@
 .sideways {
     writing-mode: vertical-lr;
-    text-orientation: sideways-right;
+    text-orientation: sideways;
     transform: rotate(-180deg);
 }
 
-@media only screen and (max-width: 505px) {
+@media only screen and (width <= 505px) {
     .sideways {
         writing-mode: initial;
         text-orientation: initial;

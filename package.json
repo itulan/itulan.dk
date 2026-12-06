@@ -21,6 +21,7 @@
         "vike-react": "^0.6.32"
     },
     "devDependencies": {
+        "@dreamsicle.io/stylelint-config-tailwindcss": "^1.3.2",
         "@eslint/js": "^9.39.5",
         "@rolldown/plugin-babel": "^0.3.2",
         "@tailwindcss/vite": "^4.3.5",
@@ -35,7 +36,6 @@
         "daisyui": "^5.8.2",
         "eslint": "^9.39.5",
         "eslint-config-prettier": "^10.1.8",
-        "eslint-plugin-prettier": "^5.5.7",
         "eslint-plugin-react": "^7.37.5",
         "globals": "^17.14.0",
         "husky": "^9.1.7",
@@ -45,6 +45,8 @@
         "prettier": "^3.10.1",
         "prettier-plugin-organize-imports": "^4.3.0",
         "prettier-plugin-tailwindcss": "^0.8.1",
+        "stylelint": "^18.2.0",
+        "stylelint-config-standard": "^41.1.0",
         "tailwindcss": "^4.3.5",
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.73.0",
@@ -55,11 +57,17 @@
     },
     "type": "module",
     "lint-staged": {
-        "*.css": "eslint --cache --fix",
-        "*.js": "eslint --cache --fix",
-        "*.jsx": "eslint --cache --fix",
-        "*.ts": "eslint --cache --fix",
-        "*.tsx": "eslint --cache --fix"
+        "*.css": [
+            "stylelint --fix",
+            "prettier --write"
+        ],
+        "*.{js,jsx,ts,tsx}": [
+            "eslint --cache --fix",
+            "prettier --write"
+        ],
+        "!(*.{css,js,jsx,ts,tsx})": [
+            "prettier --write"
+        ]
     },
     "allowScripts": {
         "fsevents@2.3.3": true

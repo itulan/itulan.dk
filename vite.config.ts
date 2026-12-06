@@ -158,7 +158,10 @@ export default defineConfig({
       generateSW: {
         navigateFallback: null,
         globDirectory: "dist/client",
-        globPatterns: ["assets/**/*.{js,css,png,jpg,jpeg,svg,webp}", "*.{js,ico,png,jpg,jpeg,svg,webp,webmanifest}"],
+        globPatterns: [
+          "assets/**/*.{js,css,png,jpg,jpeg,svg,webp}",
+          "*.{js,ico,png,jpg,jpeg,svg,webp,webmanifest}",
+        ],
         runtimeCaching: [
           {
             urlPattern: ({ request }) => request.mode === "navigate",

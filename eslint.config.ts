@@ -1,5 +1,4 @@
 import eslint from "@eslint/js";
-//import prettier from "eslint-plugin-prettier/recommended";
 import react from "eslint-plugin-react";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
@@ -8,7 +7,6 @@ import tseslint from "typescript-eslint";
 export default defineConfig(
   {
     ignores: [
-      "archive/*",
       "dist/*",
       // Temporary compiled files
       "**/*.ts.build-*.mjs",
@@ -16,7 +14,6 @@ export default defineConfig(
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
-  //prettier,
   {
     languageOptions: {
       parserOptions: {

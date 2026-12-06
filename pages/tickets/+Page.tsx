@@ -68,13 +68,15 @@ export default function Page() {
             </Links.BoxedLink>
           </p>
         </div>
-        <div id="step-three" className="basis-1/1">
+        <div id="step-three" className="basis-1/1 max-[600px]:mb-2">
           <span className="mb-4">
             <h3 className='inline tracking-[2px] after:content-["_"] max-[600px]:tracking-[1px]'>
               {i18n.getI18nText("page.tickets.steps.checkIn.title", locale)}
             </h3>
           </span>
-          <p>{i18n.getI18nText("page.tickets.steps.checkIn.text", locale)}</p>
+          <p className="mt-4">
+            {i18n.getI18nText("page.tickets.steps.checkIn.text", locale)}
+          </p>
         </div>
       </div>
     </div>

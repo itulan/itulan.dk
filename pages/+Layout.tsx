@@ -1,5 +1,4 @@
 import { Layout as LayoutComponents, useCustomPageContext } from "@/index";
-import "@assets/css/normalize.css";
 import "aos/dist/aos.css";
 import { useEffect } from "react";
 import "./fonts.css";

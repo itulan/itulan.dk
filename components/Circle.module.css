@@ -9,8 +9,8 @@
     }
 
     50% {
-        border-color: rgba(255, 255, 255, 0.34);
-        outline-color: rgba(255, 255, 255, 0.34);
+        border-color: rgb(255 255 255 / 34%);
+        outline-color: rgb(255 255 255 / 34%);
     }
 
     100% {

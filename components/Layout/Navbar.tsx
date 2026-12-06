@@ -96,7 +96,7 @@ export function Navbar() {
           )}
           aria-controls="nav-collapse"
           aria-expanded={mobileNavOpen}
-          className={`btn btn-ghost btn-square hamburger hamburger--collapse outline-none focus:outline-none ${
+          className={`btn btn-ghost btn-square hamburger hamburger-collapse outline-none focus:outline-none ${
             mobileNavOpen ? "is-active" : ""
           }`}
         >

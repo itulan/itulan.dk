@@ -6,21 +6,22 @@ export default function Page() {
 
   return (
     <div className="mx-auto my-37.5 max-w-200 text-center max-[750px]:my-20 max-[750px]:p-3.75">
-      <div className="mb-20 text-center max-[750px]:mb-4">
+      <div className="mb-20 text-center max-[750px]:mb-4" data-aos="fade-up">
         <h1>{i18n.getI18nText("page.sponsors.title", locale)}</h1>
       </div>
 
       {/* Iterate over the list of sponsors */}
       {sponsors.length !== 0 ? (
-        sponsors.map((sponsor) => (
+        sponsors.map((sponsor, index) => (
           <Sponsor
             key={sponsor.id || sponsor.name}
             sponsor={sponsor}
             locale={locale}
+            delay={100 * (index + 1)}
           />
         ))
       ) : (
-        <p>
+        <p data-aos="fade-up" data-aos-delay="100">
           No sponsors yet...{" "}
           <Links.Link href="/partner">perhaps you want to?</Links.Link>
         </p>
@@ -32,14 +33,20 @@ export default function Page() {
 function Sponsor({
   sponsor,
   locale,
+  delay,
 }: {
   sponsor: ReturnType<
     typeof i18n.getI18nText<"common.sponsors.*", true>
   >[number];
   locale: i18n.Locale;
+  delay: number;
 }) {
   return (
-    <div className="mx-auto my-0 box-border w-full max-w-175">
+    <div
+      className="mx-auto my-0 box-border w-full max-w-175"
+      data-aos="fade-up"
+      data-aos-delay={delay.toString()}
+    >
       <img
         className="z-10 mx-auto my-0 box-border block h-auto w-full px-7.5 py-8 max-[750px]:px-0 max-[750px]:py-4"
         alt={sponsor.alt}

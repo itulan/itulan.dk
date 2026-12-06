@@ -1,6 +1,6 @@
 export default {
   meta: {
-    name: "Dansk"
+    name: "Dansk",
   },
   common: {
     buttons: {
