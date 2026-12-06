@@ -4,6 +4,9 @@
 
 import links from "@/config/links";
 
+import SponsorPdf from "@assets/docs/ITU-LAN-sponsor-folder-S20.pdf?url"; // we want href url
+import sponsors from "./sponsors";
+
 const address = {
   location: "Rued Langgaards Vej 7",
   name: "ITU LAN",
@@ -14,12 +17,13 @@ const address = {
 };
 
 export default {
+  meta: {
+    name: "English",
+  },
   common: {
     buttons: {
       close: "Close",
     },
-    cookieNotice:
-      "Hey, GAMER! We use cookies, but ONLY to level up the user experience. By clicking 'Got it!' or using our site, you consent to the use of cookies unless you have disabled them.",
     tournaments: [
       {
         title: "Commit Con",
@@ -58,6 +62,8 @@ export default {
         logoPath: "",
       }, */
     ],
+    tournamentDays: ["friday", "saturday"],
+    sponsors,
   },
   errors: {
     notFound: {
@@ -336,7 +342,8 @@ export default {
               which is why we are looking for companies or organizations of
               interest to either sponsor tournament prizes or activities for all
               ITU LAN participants.{" "}
-              <a target="_blank" href="pdf">
+              {/* eslint-disable-next-line react/jsx-no-target-blank -- sponsor pdf is fine to be opened by SEO */}
+              <a target="_blank" href={SponsorPdf}>
                 Read more (PDF)
               </a>
               .

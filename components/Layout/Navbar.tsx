@@ -11,6 +11,7 @@ import "@assets/css/hamburgers.css";
 import navbarLogo from "@assets/img/common/navbar_logo2.png";
 import discordIcon from "@assets/img/common/socialmedia/discord_icon.svg";
 import facebookIcon from "@assets/img/common/socialmedia/facebook_icon.svg";
+import { LanguageSelector } from "./LanguageSelector";
 
 export function Navbar() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -179,6 +180,7 @@ export function Navbar() {
               </li>
             )}
           </ul>
+          <LanguageSelector />
         </div>
       </div>
     </nav>

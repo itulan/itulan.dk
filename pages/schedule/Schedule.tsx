@@ -1,7 +1,7 @@
 import { i18n } from "@/index";
 import classes from "./Sideways.module.css";
 
-const days = ["friday", "saturday"] as const;
+const days = i18n.getI18nText("common.tournamentDays");
 
 const rawScheduleItems = i18n.getI18nText("common.tournaments.*");
 const scheduleItems = days.map((d) => {
@@ -31,7 +31,7 @@ function ScheduleDay({ day }: { day: (typeof days)[number] }) {
         </h3>
       </div>
       <div className="flex flex-col text-left">
-        {day === "friday" && (
+        {days.indexOf(day) === 0 && (
           <ScheduleDayItem
             item={{
               title: "Check-in",

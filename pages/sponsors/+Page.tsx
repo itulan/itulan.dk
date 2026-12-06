@@ -1,7 +1,9 @@
-import { config, i18n, useCustomPageContext } from "@/index";
+import { i18n, Links, useCustomPageContext } from "@/index";
 
 export default function Page() {
   const { locale } = useCustomPageContext();
+  const sponsors = i18n.getI18nText("common.sponsors.*", locale);
+
   return (
     <div className="mx-auto my-37.5 max-w-200 text-center max-[750px]:my-20 max-[750px]:p-3.75">
       <div className="mb-20 text-center max-[750px]:mb-4">
@@ -9,15 +11,20 @@ export default function Page() {
       </div>
 
       {/* Iterate over the list of sponsors */}
-      {config.sponsors.length !== 0 ? config.sponsors.map((sponsor) => (
-        <Sponsor
-          key={sponsor.id || sponsor.name}
-          sponsor={sponsor}
-          locale={locale}
-        />
-      )) : <p>
-          No sponsors yet... could you be it?
-      </p>}
+      {sponsors.length !== 0 ? (
+        sponsors.map((sponsor) => (
+          <Sponsor
+            key={sponsor.id || sponsor.name}
+            sponsor={sponsor}
+            locale={locale}
+          />
+        ))
+      ) : (
+        <p>
+          No sponsors yet...{" "}
+          <Links.Link href="/partner">perhaps you want to?</Links.Link>
+        </p>
+      )}
     </div>
   );
 }
@@ -26,7 +33,9 @@ function Sponsor({
   sponsor,
   locale,
 }: {
-  sponsor: (typeof config.sponsors)[number];
+  sponsor: ReturnType<
+    typeof i18n.getI18nText<"common.sponsors.*", true>
+  >[number];
   locale: i18n.Locale;
 }) {
   return (
