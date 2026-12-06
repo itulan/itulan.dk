@@ -22,6 +22,8 @@ const baseWithOutTrail = rawBase.endsWith("/")
   ? rawBase.slice(0, rawBase.length - 1)
   : rawBase;
 
+console.log("Detected hosting at:", hostname + baseWithTrail);
+
 const robots = [
   {
     userAgent: ["Googlebot", "Bingbot", "Applebot", "DuckDuckBot", "Slurp"],
@@ -74,7 +76,7 @@ const pwaManifest = {
   theme_color: "#031d45",
   background_color: "#031d45",
   display: "standalone",
-  start_url: baseWithTrail,
+  start_url: hostname + baseWithTrail,
   icons: [
     { src: "pwa-64x64.png", sizes: "64x64", type: "image/png" },
     { src: "pwa-192x192.png", sizes: "192x192", type: "image/png" },
