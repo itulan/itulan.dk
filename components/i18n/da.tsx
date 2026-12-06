@@ -1,3 +1,5 @@
+// please try and keep keys sorted alphabetically
+
 export default {
   meta: {
     name: "Dansk",

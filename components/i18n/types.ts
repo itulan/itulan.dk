@@ -6,9 +6,38 @@ export type InformationSubject = {
   paragraphs: React.ReactElement[];
 };
 
-export function isInformationSubject(
-  value: unknown,
-): value is InformationSubject {
+export type Sponsor = {
+  id: string;
+  primary: boolean;
+  name: string;
+  link: string;
+  srcSet: string;
+  alt: string;
+  text: string;
+};
+
+export type Tournament = {
+  title: string;
+  url: string;
+  day: string;
+  startTime: string;
+  duration: string;
+  location: string;
+  platform: string;
+  description: React.ReactElement;
+  logoPath: string;
+};
+
+export type LocaleLeaf =
+  | string
+  | boolean
+  | React.ReactElement
+  | InformationSubject
+  | Sponsor
+  | Tournament
+  | ((props: unknown) => React.ReactElement);
+
+function isInformationSubject(value: unknown): value is InformationSubject {
   return (
     typeof value === "object" &&
     value !== null &&
@@ -21,18 +50,7 @@ export function isInformationSubject(
     value.paragraphs.every(React.isValidElement)
   );
 }
-
-export type Sponsor = {
-  id: string;
-  primary: boolean;
-  name: string;
-  link: string;
-  srcSet: string;
-  alt: string;
-  text: string;
-};
-
-export function isSponsor(value: unknown): value is Sponsor {
+function isSponsor(value: unknown): value is Sponsor {
   return (
     typeof value === "object" &&
     value !== null &&
@@ -50,5 +68,41 @@ export function isSponsor(value: unknown): value is Sponsor {
     typeof value.alt === "string" &&
     "text" in value &&
     typeof value.text === "string"
+  );
+}
+function isTournament(value: unknown): value is Tournament {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "title" in value &&
+    typeof value.title === "string" &&
+    "url" in value &&
+    typeof value.url === "string" &&
+    "day" in value &&
+    typeof value.day === "string" &&
+    "startTime" in value &&
+    typeof value.startTime === "string" &&
+    "duration" in value &&
+    typeof value.duration === "string" &&
+    "location" in value &&
+    typeof value.location === "string" &&
+    "platform" in value &&
+    typeof value.platform === "string" &&
+    "description" in value &&
+    React.isValidElement(value.description) &&
+    "logoPath" in value &&
+    typeof value.logoPath === "string"
+  );
+}
+
+export function isLocaleLeaf(value: unknown): value is LocaleLeaf {
+  return (
+    typeof value === "string" ||
+    typeof value === "boolean" ||
+    typeof value === "function" ||
+    isInformationSubject(value) ||
+    isSponsor(value) ||
+    isTournament(value) ||
+    React.isValidElement(value)
   );
 }

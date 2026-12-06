@@ -1,10 +1,4 @@
-import {
-  config,
-  CustomPageContext,
-  i18n,
-  Links,
-  useCustomPageContext,
-} from "@/index";
+import { config, i18n, Links, useCustomPageContext } from "@/index";
 import { useState } from "react";
 
 import "@assets/css/hamburgers.css";
@@ -17,7 +11,7 @@ import { LanguageSelector } from "./LanguageSelector";
 
 export function Navbar() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const { urlPathname, locale } = useCustomPageContext() as CustomPageContext;
+  const { urlPathname, locale } = useCustomPageContext();
 
   const routes = [
     {

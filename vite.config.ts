@@ -124,9 +124,9 @@ export default defineConfig({
         "/tournaments": 0.5,
       },
       i18n: {
-        defaultLanguage: "en-US",
+        defaultLanguage: "en",
         includeDefaultLanguageInURL: false,
-        languages: ["en-US", "da-DK"],
+        languages: ["en" /*, "da" */],
         strategy: "prefix_except_default",
       },
       generateRobotsTxt: true,

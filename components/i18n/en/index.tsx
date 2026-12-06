@@ -1,6 +1,4 @@
-// adding new keys to i18n is just as easy as adding them here
-//
-// please try and keep them sorted alphabetically
+// please try and keep keys sorted alphabetically
 
 import links from "@/config/links";
 
@@ -25,31 +23,6 @@ export default {
       close: "Close",
     },
     tournaments: [
-      {
-        title: "Commit Con",
-        url: "",
-        day: "saturday",
-        startTime: "14.00",
-        duration: "~3h",
-        location: "2A20*",
-        platform: "IRL",
-        description: (
-          <p>
-            Do you want to feel a sense of accomplishment from your gaming
-            knowledge? Well then you should stop by CommIT Con’s quiz at ITU
-            LAN! The quiz will be about guessing the video games based on a
-            screenshot from the game. All you need to participate is a device
-            with internet connection and to physically show up on 24/10/26 at
-            14:00 in 2A20!
-            <br />
-            <br />
-            Do not know who CommIT Con is? We are a student organization that
-            hosts an event celebrating pop-culture at ITU. If you want to know
-            more then why not stop by and talk to us? We hope to see you!
-          </p>
-        ),
-        logoPath: "",
-      },
       /* {
         title: "",
         url: "",
@@ -337,18 +310,18 @@ export default {
               biannual LAN party at the IT University of Copenhagen with more
               than 200 students participating in each event.
             </p>
-            <p>
+            <p className="mb-2">
               Sponsorships are a key part of making each LAN party a fun event,
               which is why we are looking for companies or organizations of
               interest to either sponsor tournament prizes or activities for all
-              ITU LAN participants.{" "}
+              ITU LAN participants.
+            </p>
+            <p>
               {/* eslint-disable-next-line react/jsx-no-target-blank -- sponsor pdf is fine to be opened by SEO */}
               <a target="_blank" href={SponsorPdf}>
                 Read more (PDF)
               </a>
-              .
             </p>
-
             <br />
             <p>
               Interested? Please write an email to{" "}
