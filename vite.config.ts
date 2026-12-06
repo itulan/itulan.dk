@@ -15,7 +15,7 @@ const production = process.env.NODE_ENV?.toLowerCase() === "production";
 const analyze =
   process.env.ANALYZE_BUNDLE !== undefined &&
   process.env.ANALYZE_BUNDLE.toLowerCase() !== "false";
-const hostname = process.env.HOSTNAME || "http://localhost";
+const hostname = process.env.HOST_NAME || "http://localhost";
 const rawBase = process.env.BASE_URL || "/";
 const baseWithTrail = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 const baseWithOutTrail = rawBase.endsWith("/")
