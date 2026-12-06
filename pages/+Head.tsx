@@ -3,10 +3,12 @@
 export function Head() {
   return (
     <>
-      <link rel="icon" href="/favicon.ico" sizes="48x48" />
-      <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
       <meta charSet="utf-8" />
       <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+      {/* Base SEO */}
+      <link rel="icon" href="/favicon.ico" sizes="48x48" />
+      <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />{" "}
+      <link rel="manifest" href="/manifest.webmanifest" />
       {/* Open Graph / Facebook */}
       <meta property="og:type" content="website" />
       <meta property="og:url" content="https://itulan.dk/" />
@@ -21,7 +23,6 @@ export function Head() {
         content="https://itulan.dk/web_thumbnail.jpeg"
       />
       <meta property="og:logo" content="https://itulan.dk/logo.png" />
-
       {/* Twitter */}
       <meta property="twitter:card" content="summary_large_image" />
       <meta property="twitter:site" content="@ITULAN_DK" />

@@ -1,12 +1,14 @@
 import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
+import type { ManifestOptions } from "@unplugin-pwa/core";
+import { VitePWA } from "@unplugin-pwa/vite";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import fs from "node:fs";
 import path from "node:path";
 import vike from "vike/plugin";
 import { defineConfig } from "vite";
 import { adapter, analyzer } from "vite-bundle-analyzer";
 import { imagetools } from "vite-imagetools";
-import { VitePWA } from "vite-plugin-pwa";
 import Sitemap from "vite-plugin-sitemap";
 
 const production = process.env.NODE_ENV?.toLowerCase() === "production";
@@ -63,6 +65,28 @@ const robots = [
   return arr;
 });
 
+const pwaManifest = {
+  name: "ITU LAN",
+  short_name: "ITU LAN",
+  description:
+    "ITU LAN is a biannual LAN event hosted at the IT University of Copenhagen.",
+  theme_color: "#031d45",
+  background_color: "#031d45",
+  display: "standalone",
+  start_url: baseWithTrail,
+  icons: [
+    { src: "pwa-64x64.png", sizes: "64x64", type: "image/png" },
+    { src: "pwa-192x192.png", sizes: "192x192", type: "image/png" },
+    { src: "pwa-512x512.png", sizes: "512x512", type: "image/png" },
+    {
+      src: "maskable-icon-512x512.png",
+      sizes: "512x512",
+      type: "image/png",
+      purpose: "maskable",
+    },
+  ],
+} satisfies Partial<ManifestOptions>;
+
 export default defineConfig({
   base: baseWithTrail,
   plugins: [
@@ -118,49 +142,19 @@ export default defineConfig({
       ],
     }),
     VitePWA({
+      swType: "module",
       registerType: "autoUpdate",
-      injectRegister: null,
+      injectRegister: false,
+      manifest: false,
       includeAssets: [
         "pwa-64x64.png",
         "pwa-192x192.png",
         "pwa-512x512.png",
         "web_thumbnail.jpeg",
       ],
-      manifest: {
-        name: "ITU LAN",
-        short_name: "ITU LAN",
-        description:
-          "ITU LAN is a biannual LAN event hosted at the IT University of Copenhagen.",
-        theme_color: "#031d45",
-        background_color: "#031d45",
-        display: "standalone",
-        start_url: baseWithTrail,
-        icons: [
-          {
-            src: "pwa-64x64.png",
-            sizes: "64x64",
-            type: "image/png",
-          },
-          {
-            src: "pwa-192x192.png",
-            sizes: "192x192",
-            type: "image/png",
-          },
-          {
-            src: "pwa-512x512.png",
-            sizes: "512x512",
-            type: "image/png",
-          },
-          {
-            src: "maskable-icon-512x512.png",
-            sizes: "512x512",
-            type: "image/png",
-            purpose: "maskable",
-          },
-        ],
-      },
-      workbox: {
+      generateSW: {
         navigateFallback: null,
+        globDirectory: "dist/client",
         globPatterns: ["**/*.{js,css,ico,png,svg,webp,woff2,ttf}"],
         runtimeCaching: [
           {
@@ -170,7 +164,6 @@ export default defineConfig({
               cacheName: "vike-ssr-pages",
               networkTimeoutSeconds: 3,
               expiration: {
-                maxEntries: 50,
                 maxAgeSeconds: 60 * 60 * 24 * 7, // 7 days
               },
               cacheableResponse: {
@@ -185,6 +178,9 @@ export default defineConfig({
             options: {
               cacheName: "vike-page-context",
               networkTimeoutSeconds: 3,
+              expiration: {
+                maxAgeSeconds: 60 * 60 * 24 * 7, // 7 days
+              },
               cacheableResponse: {
                 statuses: [0, 200],
               },
@@ -193,6 +189,36 @@ export default defineConfig({
         ],
       },
     }),
+    {
+      name: "vike-pwa-finalize",
+      enforce: "post",
+      closeBundle() {
+        const distDir = path.resolve("dist");
+        const clientDir = path.resolve("dist/client");
+
+        if (
+          !fs.existsSync(clientDir) ||
+          !fs.existsSync(path.join(distDir, "server"))
+        ) {
+          return;
+        }
+
+        for (const file of fs.readdirSync(distDir)) {
+          if (
+            file.startsWith("sw-") ||
+            file === "sw.js" ||
+            file.startsWith("workbox-")
+          ) {
+            fs.renameSync(path.join(distDir, file), path.join(clientDir, file));
+          }
+        }
+
+        fs.writeFileSync(
+          path.join(clientDir, "manifest.webmanifest"),
+          JSON.stringify(pwaManifest, null, 2),
+        );
+      },
+    },
     analyze
       ? adapter(
           analyzer({
