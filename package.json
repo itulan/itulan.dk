@@ -9,7 +9,7 @@
         "build": "vike build",
         "preview": "vike build && vike preview",
         "analyze": "ANALYZE_BUNDLE=true vike build",
-        "prepare": "husky install"
+        "prepare": "husky"
     },
     "dependencies": {
         "@phosphor-icons/react": "^2.1.10",
