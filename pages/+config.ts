@@ -7,8 +7,6 @@ import type { Config } from "vike/types";
 export default {
   // https://vike.dev/head-tags
   title: "ITU LAN",
-  description:
-    "ITU LAN is a biannual LAN event hosted at the IT University of Copenhagen.",
 
   viewport: "responsive",
   htmlAttributes: {

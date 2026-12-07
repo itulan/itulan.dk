@@ -1,6 +1,9 @@
 // https://vike.dev/Head
 
+import { useCustomPageContext } from "@/index";
+
 export function Head() {
+  const { locale, $t } = useCustomPageContext();
   return (
     <>
       <meta charSet="utf-8" />
@@ -13,11 +16,7 @@ export function Head() {
       <meta property="og:type" content="website" />
       <meta property="og:url" content="https://itulan.dk/" />
       <meta property="og:title" content="ITU LAN" />
-      <meta
-        property="og:description"
-        content="ITU LAN is an biannual LAN event hosted at the IT University of Copenhagen."
-      />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content={locale} />
       <meta
         property="og:image"
         content="https://itulan.dk/web_thumbnail.jpeg"
@@ -25,13 +24,10 @@ export function Head() {
       <meta property="og:logo" content="https://itulan.dk/logo.png" />
       {/* Twitter */}
       <meta property="twitter:card" content="summary_large_image" />
-      <meta property="twitter:site" content="@ITULAN_DK" />
+      {/* <meta property="twitter:site" content="@ITULAN_DK" /> */}
       <meta property="twitter:url" content="https://itulan.dk/" />
       <meta property="twitter:title" content="ITU LAN" />
-      <meta
-        property="twitter:description"
-        content="ITU LAN is an biannual LAN event hosted at the IT University of Copenhagen."
-      />
+      <meta property="twitter:description" content={$t("layout.description")} />
       <meta
         property="twitter:image"
         content="https://itulan.dk/web_thumbnail.jpeg"

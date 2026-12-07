@@ -1,8 +1,10 @@
-import type { CustomPageContext } from "@/useCustomPageContext";
+import { type CustomPageContext } from "@/index";
 
 export function title(pageContext: CustomPageContext) {
   const gallery =
     pageContext.routeParams.slug.charAt(0).toLocaleUpperCase() +
     pageContext.routeParams.slug.slice(1).toLocaleLowerCase();
-  return `${gallery} at ITU LAN | Gallery | ITU LAN`;
+  return pageContext
+    .$t("page.gallery.collection.meta.title")
+    .replaceAll("%%GALLERY%%", gallery);
 }

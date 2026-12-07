@@ -15,13 +15,12 @@ const address = {
 };
 
 export default {
-  meta: {
-    name: "English",
-  },
   common: {
     buttons: {
       close: "Close",
     },
+    sponsors,
+    tournamentDays: ["friday", "saturday"],
     tournaments: [
       /* {
         title: "",
@@ -35,8 +34,6 @@ export default {
         logoPath: "",
       }, */
     ],
-    tournamentDays: ["friday", "saturday"],
-    sponsors,
   },
   errors: {
     notFound: {
@@ -50,6 +47,13 @@ export default {
     },
   },
   layout: {
+    description:
+      "ITU LAN is an biannual LAN event hosted at the IT University of Copenhagen.",
+    footer: {
+      address,
+      cvr: "CVR NR: 32481809",
+      email: "info@itulan.dk",
+    },
     navbar: {
       buyTickets: "Buy tickets",
       changeLanguage: "Change Language",
@@ -62,20 +66,26 @@ export default {
       toggleNavigation: "Toggle navigation",
       tournaments: "Tournaments",
     },
-    footer: {
-      address,
-      cvr: "CVR NR: 32481809",
-      email: "info@itulan.dk",
-    },
+  },
+  meta: {
+    name: "English",
   },
   page: {
     gallery: {
       collection: {
         back: "Back to gallery",
-        notFound: { title: "Gallery", text: "Collection not found" },
+        notFound: { text: "Collection not found", title: "Gallery" },
+        meta: {
+          title: "%%GALLERY%% at ITU LAN | Gallery | ITU LAN",
+        },
         photoAlt: "%%TITLE%% at ITU LAN",
       },
       description: "Photos from ITU LAN events.",
+      meta: {
+        description:
+          "The gallery of ITU LAN. Here you can find select pictures taken at our events.",
+        title: "Gallery | ITU LAN",
+      },
       preview: "%%GALLERY%% gallery preview",
       photos: "%%PHOTOS%% photos",
       title: "Gallery",
@@ -83,16 +93,20 @@ export default {
     home: {
       buyTickets: "Buy tickets",
       date: "23 - 25 October",
+      poweredBy: "powered by",
       schedule: "Schedule",
       season: "ITULAN Fall",
-      poweredBy: "powered by",
       tournaments: "Tournaments",
     },
     information: {
       disclaimer: "N.B.: The information on this page are subject to change.",
+      meta: {
+        description:
+          "Practical information and other frequently asked questions can be found here! Make sure to take note of them before attending!",
+        title: "FAQ | Practical Information | ITU LAN",
+      },
       subjects: [
         {
-          topic: "Can I sleep at ITU?",
           id: "sleep",
           paragraphs: [
             <p key={0}>
@@ -102,9 +116,9 @@ export default {
               meantime.
             </p>,
           ],
+          topic: "Can I sleep at ITU?",
         },
         {
-          topic: "Where and when is the LAN?",
           id: "where",
           paragraphs: [
             <p key={0}>
@@ -113,9 +127,9 @@ export default {
             </p>,
             <p key={1}>Stay tuned for announcement of the next LAN.</p>,
           ],
+          topic: "Where and when is the LAN?",
         },
         {
-          topic: "Alcohol",
           id: "Alcohol",
           paragraphs: [
             <p key={0}>
@@ -126,9 +140,9 @@ export default {
               as desktop computers.
             </p>,
           ],
+          topic: "Alcohol",
         },
         {
-          topic: "Can I buy drinks in ScrollBar?",
           id: "scrollbar",
           paragraphs: [
             <p key={0}>
@@ -142,9 +156,9 @@ export default {
             </p>,
             <p key={2}>Please drink responsibly.</p>,
           ],
+          topic: "Can I buy drinks in ScrollBar?",
         },
         {
-          topic: "How do I get in?",
           id: "getting-in",
           paragraphs: [
             <p key={0}>
@@ -158,9 +172,9 @@ export default {
               floor).
             </p>,
           ],
+          topic: "How do I get in?",
         },
         {
-          topic: "Where can I park my car?",
           id: "parking",
           paragraphs: [
             <p key={0}>
@@ -176,9 +190,9 @@ export default {
               is not taking any responsibility for any parking charges.
             </p>,
           ],
+          topic: "Where can I park my car?",
         },
         {
-          topic: "How do I contact the crew?",
           id: "contact",
           paragraphs: [
             <p key={0}>
@@ -205,9 +219,9 @@ export default {
               with ITU-LAN print.
             </p>,
           ],
+          topic: "How do I contact the crew?",
         },
         {
-          topic: "How do I find my table?",
           id: "table",
           paragraphs: [
             <p key={0}>
@@ -217,9 +231,9 @@ export default {
               tables.
             </p>,
           ],
+          topic: "How do I find my table?",
         },
         {
-          topic: "Where do I find information about tournaments? ",
           id: "tournaments",
           paragraphs: [
             <p key={0}>
@@ -237,9 +251,9 @@ export default {
               <a href="/tournaments">Tournament</a> page for more info.
             </p>,
           ],
+          topic: "Where do I find information about tournaments? ",
         },
         {
-          topic: "Do you provide food and drinks?",
           id: "free-food",
           paragraphs: [
             <p key={0}>
@@ -260,9 +274,9 @@ export default {
               <b>{address.zipCode}</b>
             </p>,
           ],
+          topic: "Do you provide food and drinks?",
         },
         {
-          topic: "Are there any facilities to prepare my own food?",
           id: "kitchens",
           paragraphs: [
             <p key={0}>
@@ -270,9 +284,9 @@ export default {
               each floor. There are refrigerators and microwave ovens.
             </p>,
           ],
+          topic: "Are there any facilities to prepare my own food?",
         },
         {
-          topic: "Did you say storage?",
           id: "storage",
           paragraphs: [
             <p key={0}>
@@ -288,11 +302,12 @@ export default {
               .
             </p>,
           ],
+          topic: "Did you say storage?",
         },
       ],
       title: "FAQ",
     },
-    joinUs: {
+    /* joinUs: {
       title: "Join Us",
       subtitle: "Become part of the crew",
     },
@@ -302,7 +317,7 @@ export default {
       followUsLabel: "Follow us",
       loadingLabel: "Loading...",
       scrollMoreLabel: "Scroll for more",
-    },
+    }, */
     partner: {
       aboutUs: {
         description: (
@@ -333,16 +348,26 @@ export default {
         ),
         title: "About us",
       },
-      title: "Partner with us",
+      meta: {
+        description:
+          "ITU LAN is made possible by our wonderful sponsors! If you are interested in partnering with us, checkout the information here.",
+        title: "Partner With Us | ITU LAN",
+      },
       subtitle: "Become a sponsor",
+      title: "Partner with us",
     },
     schedule: {
       comingSoon: "The schedule for ITU LAN will be coming soon",
+      meta: {
+        description:
+          "The official schedule of ITU LAN is posted here. Plan your time accordingly, and make sure to have fun!",
+        title: "Schedule | ITU LAN",
+      },
       signupButton: "Sign up here",
       tba: "Schedule to be announced...",
       title: "Schedule",
     },
-    servers: {
+    /* servers: {
       title: "Servers",
       description:
         "This page will give you an overview of what game servers we are hosting at the moment.",
@@ -356,9 +381,8 @@ export default {
           statusLabel: "Status",
         },
       },
-    },
+    }, */
     sponsors: {
-      title: "Sponsors",
       interested(href: unknown) {
         return (
           <>
@@ -373,32 +397,48 @@ export default {
           </>
         );
       },
+      meta: {
+        description:
+          "ITU LAN is made possible by our wonderful sponsors! Please check them out here~",
+        title: "Sponsors | ITU LAN",
+      },
+      title: "Sponsors",
     },
     tickets: {
-      title: "Buy Tickets",
+      meta: {
+        description:
+          "Tickets, tickets, come get your tickets for ITU LAN here! First-come-first-serve, be quick with it!",
+        title: "Tickets | Seating Plan | ITU LAN",
+      },
       sleeping: "Sleeping is not allowed at ITU.",
       steps: {
-        findSeat: {
-          title: "1. Find seat",
-          text: "Choose your table and seat number during the booking process. The table number from your booking is final. Ignore any other table numbers than the ones posted on ITU LAN posters on the tables.",
+        checkIn: {
+          title: "3. Check-in",
+          text: "When you arrive, please check-in on the 1st floor. Here you will also receive your exclusive ITU LAN wristband.",
         },
         buyTicket: {
           title: "2. Buy Tickets",
           text: "Buy your tickets here",
         },
-        checkIn: {
-          title: "3. Check-in",
-          text: "When you arrive, please check-in on the 1st floor. Here you will also receive your exclusive ITU LAN wristband.",
+        findSeat: {
+          title: "1. Find seat",
+          text: "Choose your table and seat number during the booking process. The table number from your booking is final. Ignore any other table numbers than the ones posted on ITU LAN posters on the tables.",
         },
       },
+      title: "Buy Tickets",
     },
     tournaments: {
-      title: "Tournaments",
+      by: "powered by",
+      clickAndRegister: "Click and register",
       description:
         "ITU LAN is hosting several tournaments and events during the weekend, and here you can see an overview over the tournaments and event. Are you up for the challenge?",
+      meta: {
+        description:
+          "Sign-ups and descriptions for tournaments at ITU LAN can be found here. Remember to check our schedule for when and where they are hosted!",
+        title: "Tournaments | Sign-up & Description | ITU LAN",
+      },
       notPublic: "Tournaments to be announced...",
-      clickAndRegister: "Click and register",
-      by: "powered by",
+      title: "Tournaments",
       tournamentCards: {
         descriptionTBA: "Description TBA",
         platformLabel: "Platform: ",
