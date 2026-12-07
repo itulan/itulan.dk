@@ -34,15 +34,22 @@ At any point where you need to get some text from i18n, you must do the followin
 1. Make sure to have the following import at the top of the file.
 
 ```ts
-import { i18n, useCustomPageContext } from "@/index";
+import { useCustomPageContext } from "@/index";
 ```
 
 2. Then to get text at key `KEY`, do the following
 
 ```tsx
-const { locale } = useCustomPageContext();
-const text = i18n.getText(KEY, locale);
+const { $t } = useCustomPageContext();
+const text = $t(KEY);
 ```
+
+### Page Context
+
+The file `pages/+onCreatePageContext.shared.ts` handles setting up and making `$t` available to the page context.
+
+It runs on both server and client, so we have access to it during pre-rendering and client hydration.
+Should any issues with "$t is undefined" appear, make sure that file still works as expected.
 
 ### Routing
 
