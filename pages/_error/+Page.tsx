@@ -2,7 +2,7 @@ import { useCustomPageContext } from "@/index";
 import Panda from "@assets/img/notfound/404-gif.gif";
 
 export default function Page() {
-  const { is404, $t } = useCustomPageContext();
+  const { is404, $t, errorWhileRendering } = useCustomPageContext();
   if (is404) {
     return (
       <div className="mx-auto my-37.5 max-w-250 text-center max-[750px]:my-20 max-[750px]:p-3.75">
@@ -17,6 +17,7 @@ export default function Page() {
       </div>
     );
   }
+  console.error("RENDERING ERROR;", errorWhileRendering);
   return (
     <>
       <h1>{$t("errors.unknown.title")}</h1>
