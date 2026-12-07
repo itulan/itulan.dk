@@ -52,8 +52,10 @@ export default {
   layout: {
     navbar: {
       buyTickets: "Buy tickets",
+      changeLanguage: "Change Language",
       faq: "FAQ",
       gallery: "Gallery",
+      language: "Language",
       partner: "Partner with us",
       schedule: "Schedule",
       sponsor: "Sponsors",

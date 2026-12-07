@@ -1,4 +1,4 @@
-import { config, i18n, Links, useCustomPageContext } from "@/index";
+import { config, Links, useCustomPageContext } from "@/index";
 import { useState } from "react";
 
 import "@assets/css/hamburgers.css";
@@ -11,41 +11,41 @@ import { LanguageSelector } from "./LanguageSelector";
 
 export function Navbar() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const { urlPathname, locale } = useCustomPageContext();
+  const { urlPathname, $t } = useCustomPageContext();
 
   const routes = [
     {
-      name: i18n.getI18nText("layout.navbar.buyTickets", locale),
+      name: $t("layout.navbar.buyTickets"),
       path: "/tickets",
       id: "tickets",
     },
     {
-      name: i18n.getI18nText("layout.navbar.schedule", locale),
+      name: $t("layout.navbar.schedule"),
       path: "/schedule",
       id: "schedule",
     },
     {
-      name: i18n.getI18nText("layout.navbar.tournaments", locale),
+      name: $t("layout.navbar.tournaments"),
       path: "/tournaments",
       id: "tournaments",
     },
     {
-      name: i18n.getI18nText("layout.navbar.faq", locale),
+      name: $t("layout.navbar.faq"),
       path: "/information",
       id: "faq",
     },
     {
-      name: i18n.getI18nText("layout.navbar.gallery", locale),
+      name: $t("layout.navbar.gallery"),
       path: "/gallery",
       id: "gallery",
     },
     {
-      name: i18n.getI18nText("layout.navbar.sponsor", locale),
+      name: $t("layout.navbar.sponsor"),
       path: "/sponsors",
       id: "sponsors",
     },
     {
-      name: i18n.getI18nText("layout.navbar.partner", locale),
+      name: $t("layout.navbar.partner"),
       path: "/partner",
       id: "partner",
     },
@@ -84,10 +84,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={toggleOpen}
-          aria-label={i18n.getI18nText(
-            "layout.navbar.toggleNavigation",
-            locale,
-          )}
+          aria-label={$t("layout.navbar.toggleNavigation")}
           aria-controls="nav-collapse"
           aria-expanded={mobileNavOpen}
           className={`btn btn-ghost btn-square hamburger hamburger-collapse outline-none focus:outline-none ${

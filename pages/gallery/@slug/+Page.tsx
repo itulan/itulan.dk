@@ -1,4 +1,4 @@
-import { i18n, Links, useCustomPageContext } from "@/index";
+import { Links, useCustomPageContext } from "@/index";
 import { useState } from "react";
 import { getGalleryCollection } from "../galleryImages";
 
@@ -13,7 +13,7 @@ const onSelfClick = (
 };
 
 export default function Page() {
-  const { routeParams, locale } = useCustomPageContext();
+  const { routeParams, $t } = useCustomPageContext();
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(
     null,
   );
@@ -27,7 +27,7 @@ export default function Page() {
   return (
     <div className="mx-auto my-37.5 max-w-250 text-center max-[750px]:my-20 max-[750px]:p-3.75">
       <Links.Link className="mb-8 inline-block text-[0.8rem]" href="/gallery">
-        {i18n.getI18nText("page.gallery.collection.back", locale)}
+        {$t("page.gallery.collection.back")}
       </Links.Link>
 
       {collection != null ? (
@@ -40,9 +40,10 @@ export default function Page() {
             data-aos="fade-up"
             data-aos-delay="100"
           >
-            {i18n
-              .getI18nText("page.gallery.photos", locale)
-              .replace("%%PHOTOS%%", collection.images.length.toString())}
+            {$t("page.gallery.photos").replace(
+              "%%PHOTOS%%",
+              collection.images.length.toString(),
+            )}
           </p>
 
           <div className="mb-20 grid grid-cols-3 gap-6 max-[900px]:grid-cols-2 max-[600px]:grid-cols-1">
@@ -55,9 +56,10 @@ export default function Page() {
               >
                 <img
                   src={image.src}
-                  alt={i18n
-                    .getI18nText("page.gallery.collection.photoAlt", locale)
-                    .replace("%%TITLE%%", image.title)}
+                  alt={$t("page.gallery.collection.photoAlt").replace(
+                    "%%TITLE%%",
+                    image.title,
+                  )}
                   loading="lazy"
                   className="block aspect-4/3 w-full object-cover"
                 />
@@ -71,10 +73,10 @@ export default function Page() {
       ) : (
         <div>
           <h1 className="mb-8" data-aos="fade-up">
-            {i18n.getI18nText("page.gallery.collection.notFound.title", locale)}
+            {$t("page.gallery.collection.notFound.title")}
           </h1>
           <h3 data-aos="fade-up" data-aos-delay="100">
-            {i18n.getI18nText("page.gallery.collection.notFound.text", locale)}
+            {$t("page.gallery.collection.notFound.text")}
           </h3>
         </div>
       )}
@@ -91,7 +93,7 @@ export default function Page() {
             type="button"
             onClick={() => setSelectedImageIndex(null)}
           >
-            {i18n.getI18nText("common.buttons.close", locale)}
+            {$t("common.buttons.close")}
           </button>
           <button
             className="font-retro hover:bg-secondary absolute top-1/2 left-6 h-13.5 w-13.5 translate-y-[-50%] cursor-pointer border-2 border-solid border-white bg-black text-[2rem] leading-none text-white uppercase transition-[background-color,color,transform] duration-200 hover:transform-[scale(1.08)] hover:text-white max-[600px]:top-auto max-[600px]:bottom-6"
@@ -109,9 +111,10 @@ export default function Page() {
           <figure className="m-0 max-h-full max-w-full">
             <img
               src={selectedImage.src}
-              alt={i18n
-                .getI18nText("page.gallery.collection.photoAlt", locale)
-                .replace("%%TITLE%%", selectedImage.title)}
+              alt={$t("page.gallery.collection.photoAlt").replace(
+                "%%TITLE%%",
+                selectedImage.title,
+              )}
               className="mx-auto my-0 block max-h-[75vh] max-w-full border-3 border-solid border-white object-contain"
             />
             <figcaption className="font-retro mt-4 text-center text-white uppercase">

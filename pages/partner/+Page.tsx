@@ -1,12 +1,12 @@
-import { i18n, useCustomPageContext } from "@/index";
+import { useCustomPageContext } from "@/index";
 
 export default function Page() {
-  const { locale } = useCustomPageContext();
+  const { $t } = useCustomPageContext();
   return (
     <div className="mx-auto my-37.5 max-w-200 text-center max-[750px]:my-20 max-[750px]:p-3.75">
       <div className="mb-20 max-[750px]:mb-4" data-aos="fade-up">
-        <h1>{i18n.getI18nText("page.partner.title", locale)}</h1>
-        <h2>{i18n.getI18nText("page.partner.subtitle", locale)}</h2>
+        <h1>{$t("page.partner.title")}</h1>
+        <h2>{$t("page.partner.subtitle")}</h2>
       </div>
 
       <div
@@ -19,10 +19,8 @@ export default function Page() {
           }
         ></div>
         <div className="pl-7.5 text-left tracking-normal max-[750px]:pl-[initial]">
-          <h3 className="mt-0 text-left">
-            {i18n.getI18nText("page.partner.aboutUs.title")}
-          </h3>
-          {i18n.getI18nText("page.partner.aboutUs.description")}
+          <h3 className="mt-0 text-left">{$t("page.partner.aboutUs.title")}</h3>
+          {$t("page.partner.aboutUs.description")}
         </div>
       </div>
     </div>

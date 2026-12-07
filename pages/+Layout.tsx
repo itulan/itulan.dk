@@ -5,7 +5,7 @@ import "./fonts.css";
 import "./tailwind.css";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  const pageContext = useCustomPageContext();
+  const { urlPathname } = useCustomPageContext();
 
   useEffect(() => {
     let cancelled = false;
@@ -26,13 +26,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [pageContext.urlPathname]);
+  }, [urlPathname]);
 
   return (
     <>
       <LayoutComponents.Navbar />
       <main>{children}</main>
-      <LayoutComponents.FooterCustom locale={pageContext.locale} />
+      <LayoutComponents.FooterCustom />
     </>
   );
 }

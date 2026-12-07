@@ -1,26 +1,26 @@
-import { config, i18n, useCustomPageContext } from "@/index";
+import { config, useCustomPageContext } from "@/index";
 
 import { HandPointingIcon } from "@phosphor-icons/react/dist/ssr";
 import { Accordion } from "./Accordion";
 import classes from "./Hand.module.css";
 
 export default function Page() {
-  const { locale } = useCustomPageContext();
+  const { $t } = useCustomPageContext();
   return (
     <div className="mx-auto my-37.5 max-w-200 text-center max-[750px]:my-20 max-[750px]:p-3.75">
       <h1 className="mb-8" data-aos="fade-up">
-        {i18n.getI18nText("page.tournaments.title", locale)}
+        {$t("page.tournaments.title")}
       </h1>
       <p data-aos="fade-up" data-aos-delay="200">
-        {i18n.getI18nText("page.tournaments.description", locale)}
+        {$t("page.tournaments.description")}
       </p>
       {config.tournaments_published ? (
-        <PublishedTournaments locale={locale} />
+        <PublishedTournaments />
       ) : (
         <div>
           <em>
             <h3 data-aos="fade-up" data-aos-delay="300">
-              {i18n.getI18nText("page.tournaments.notPublic", locale)}
+              {$t("page.tournaments.notPublic")}
             </h3>
           </em>
         </div>
@@ -29,8 +29,9 @@ export default function Page() {
   );
 }
 
-function PublishedTournaments({ locale }: { locale: i18n.Locale }) {
-  const tournaments = i18n.getI18nText("common.tournaments.*", locale);
+function PublishedTournaments() {
+  const { $t } = useCustomPageContext();
+  const tournaments = $t("common.tournaments.*");
   // sort tournaments a-z
   tournaments.sort((a, b) => {
     const textA = a.title.toUpperCase();
@@ -41,7 +42,7 @@ function PublishedTournaments({ locale }: { locale: i18n.Locale }) {
   return (
     <div className="mb-28 flex flex-col items-center text-center max-[750px]:mb-12">
       <small>
-        <em>{i18n.getI18nText("page.tournaments.clickAndRegister", locale)}</em>
+        <em>{$t("page.tournaments.clickAndRegister")}</em>
       </small>
       <br />
       <img />
@@ -52,7 +53,7 @@ function PublishedTournaments({ locale }: { locale: i18n.Locale }) {
       />
       <div className="mt-5">
         {tournaments.map((t) => (
-          <Accordion key={t.url} tournament={t} locale={locale} />
+          <Accordion key={t.url} tournament={t} />
         ))}
       </div>
     </div>

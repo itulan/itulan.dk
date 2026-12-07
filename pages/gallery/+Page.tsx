@@ -1,21 +1,21 @@
-import { i18n, Links, useCustomPageContext } from "@/index";
+import { Links, useCustomPageContext } from "@/index";
 import { getGalleryCollections } from "./galleryImages";
 
 export default function Page() {
-  const { locale } = useCustomPageContext();
+  const { $t } = useCustomPageContext();
   const collections = getGalleryCollections();
 
   return (
     <div className="mx-auto my-37.5 max-w-250 text-center max-[750px]:my-20 max-[750px]:p-3.75">
       <h1 className="mb-8" data-aos="fade-up">
-        {i18n.getI18nText("page.gallery.title", locale)}
+        {$t("page.gallery.title")}
       </h1>
       <p
         className="mb-8 tracking-[initial]"
         data-aos="fade-up"
         data-aos-delay="100"
       >
-        {i18n.getI18nText("page.gallery.description", locale)}
+        {$t("page.gallery.description")}
       </p>
 
       <div className="mb-15 flex w-full max-w-full flex-row flex-wrap gap-6 p-5">
@@ -29,9 +29,10 @@ export default function Page() {
             <span className="mr-4.5 block h-24 shrink-0 basis-24 overflow-hidden rounded-full border-2 border-solid border-white">
               <img
                 src={collection.cover}
-                alt={i18n
-                  .getI18nText("page.gallery.preview", locale)
-                  .replace("%%GALLERY%%", collection.title)}
+                alt={$t("page.gallery.preview").replace(
+                  "%%GALLERY%%",
+                  collection.title,
+                )}
                 loading="lazy"
                 className="block h-full w-auto object-cover"
               />
@@ -41,9 +42,10 @@ export default function Page() {
                 {collection.title}
               </span>
               <span className="text-gray-light mt-2 text-[0.8rem] uppercase">
-                {i18n
-                  .getI18nText("page.gallery.photos", locale)
-                  .replace("%%PHOTOS%%", collection.images.length.toString())}
+                {$t("page.gallery.photos").replace(
+                  "%%PHOTOS%%",
+                  collection.images.length.toString(),
+                )}
               </span>
             </span>
           </Links.Link>

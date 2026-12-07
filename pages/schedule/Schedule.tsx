@@ -1,18 +1,28 @@
-import { i18n } from "@/index";
+import { useCustomPageContext } from "@/index";
 import classes from "./Sideways.module.css";
 
-const days = i18n.getI18nText("common.tournamentDays");
+function useInfo() {
+  const { $t } = useCustomPageContext();
+  const days = $t("common.tournamentDays");
 
-const rawScheduleItems = i18n.getI18nText("common.tournaments.*");
-const scheduleItems = days.map((d) => {
-  return rawScheduleItems
-    .filter((t) => t.day === d)
-    .sort((a, b) => {
-      return a.startTime < b.startTime ? -1 : a.startTime > b.startTime ? 1 : 0;
-    });
-});
+  const rawScheduleItems = $t("common.tournaments.*");
+  const scheduleItems = days.map((d) => {
+    return rawScheduleItems
+      .filter((t) => t.day === d)
+      .sort((a, b) => {
+        return a.startTime < b.startTime
+          ? -1
+          : a.startTime > b.startTime
+            ? 1
+            : 0;
+      });
+  });
+
+  return { days, scheduleItems };
+}
 
 export default function Schedule() {
+  const { days } = useInfo();
   return (
     <div className="m-0 flex w-full max-w-275 grow basis-0 justify-between max-[995px]:max-w-7/10 max-[995px]:flex-col max-[770px]:max-w-95/100">
       {days.map((day) => (
@@ -22,7 +32,8 @@ export default function Schedule() {
   );
 }
 
-function ScheduleDay({ day }: { day: (typeof days)[number] }) {
+function ScheduleDay({ day }: { day: string }) {
+  const { days, scheduleItems } = useInfo();
   return (
     <div id={day} className="flex w-full flex-row max-[505px]:flex-col">
       <div className="mx-8 mt-0 max-[505px]:mt-5 max-[505px]:mb-2.5">

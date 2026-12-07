@@ -1,10 +1,9 @@
-import { i18n, Links, useCustomPageContext } from "@/index";
+import { Links, useCustomPageContext } from "@/index";
 import { navigate } from "vike/client/router";
 import Sponsors from "./SponsorBar";
 
 export default function Page() {
-  const { locale } = useCustomPageContext();
-
+  const { $t } = useCustomPageContext();
   return (
     <header
       className={
@@ -13,16 +12,16 @@ export default function Page() {
     >
       <div className="flex h-screen flex-col items-center justify-center text-white *:max-w-200 *:not-first:mt-5 max-[750px]:pt-16">
         <h1 data-aos="fade-right" data-aos-delay="100">
-          {i18n.getI18nText("page.home.date", locale)}
+          {$t("page.home.date")}
         </h1>
         <h2
           data-aos="fade-left"
           data-aos-delay="150"
           className="font-retro mt-0 max-[600px]:text-[1.6rem] max-[600px]:font-bold"
         >
-          {i18n.getI18nText("page.home.season", locale)}
+          {$t("page.home.season")}
         </h2>
-        <Sponsors poweredBy={i18n.getI18nText("page.home.poweredBy", locale)} />
+        <Sponsors poweredBy={$t("page.home.poweredBy")} />
         <div className="mt-10 flex flex-row max-[600px]:flex-col [&>:is(a,button)]:m-4 [&>:is(a,button)]:block">
           {/* <hyperlink
               data-aos="fade-down"
@@ -39,7 +38,7 @@ export default function Page() {
             pulse
             onClick={() => navigate("/tickets")}
           >
-            {i18n.getI18nText("page.home.buyTickets", locale)}
+            {$t("page.home.buyTickets")}
           </Links.BoxedLink>
           <Links.BoxedLink
             data-aos="fade-down"
@@ -48,7 +47,7 @@ export default function Page() {
             pulse
             onClick={() => navigate("/tournaments")}
           >
-            {i18n.getI18nText("page.home.tournaments", locale)}
+            {$t("page.home.tournaments")}
           </Links.BoxedLink>
           <Links.BoxedLink
             data-aos="fade-down"
@@ -57,7 +56,7 @@ export default function Page() {
             pulse
             onClick={() => navigate("/schedule")}
           >
-            {i18n.getI18nText("page.home.schedule", locale)}
+            {$t("page.home.schedule")}
           </Links.BoxedLink>
         </div>
       </div>

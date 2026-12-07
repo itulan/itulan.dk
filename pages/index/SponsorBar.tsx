@@ -1,12 +1,9 @@
-import { Links, i18n, useCustomPageContext } from "@/index";
-
-type Sponsor = ReturnType<
-  typeof i18n.getI18nText<"common.sponsors.*", true>
->[number];
+import { Sponsor } from "@/i18n/types";
+import { Links, useCustomPageContext } from "@/index";
 
 export default function SponsorBar({ poweredBy }: { poweredBy: string }) {
-  const { locale } = useCustomPageContext();
-  const sponsors = i18n.getI18nText("common.sponsors.*", locale);
+  const { $t } = useCustomPageContext();
+  const sponsors = $t("common.sponsors.*");
   if (sponsors.length === 0) return null;
 
   return (

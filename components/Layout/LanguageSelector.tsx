@@ -9,8 +9,7 @@ const LANGUAGES = i18n.validLocales
   .filter((l) => l.name !== null) as { name: string; locale: i18n.Locale }[];
 
 export function LanguageSelector() {
-  const pageContext = useCustomPageContext();
-  const { locale: currentLocale, urlLogical } = pageContext;
+  const { locale: currentLocale, urlLogical, $t } = useCustomPageContext();
 
   if (LANGUAGES.length === 1) return undefined;
 
@@ -20,8 +19,8 @@ export function LanguageSelector() {
         popoverTarget="language-change"
         style={{ anchorName: "--language-change" }}
         className="btn btn-sm btn-ghost gap-1 px-1.5 text-[.5625rem] font-bold"
-        aria-label="Language"
-        title="Change Language"
+        aria-label={$t("layout.navbar.language")}
+        title={$t("layout.navbar.changeLanguage")}
       >
         <TranslateIcon className="text-base-content/70" size={16} />
         <CaretDownIcon

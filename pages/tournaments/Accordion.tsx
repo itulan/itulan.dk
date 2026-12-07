@@ -1,4 +1,5 @@
-import { i18n } from "@/index";
+import { Tournament } from "@/i18n/types";
+import { useCustomPageContext } from "@/index";
 import { useState } from "react";
 
 const allSponsors = import.meta.glob("@assets/img/common/sponsor_logos/*/*", {
@@ -6,16 +7,8 @@ const allSponsors = import.meta.glob("@assets/img/common/sponsor_logos/*/*", {
   import: "default",
 }) as Record<string, string>;
 
-export type Tournament = ReturnType<
-  typeof i18n.getI18nText<"common.tournaments.*">
->[number];
-export function Accordion({
-  tournament,
-  locale,
-}: {
-  tournament: Tournament;
-  locale: i18n.Locale;
-}) {
+export function Accordion({ tournament }: { tournament: Tournament }) {
+  const { $t } = useCustomPageContext();
   const [active, setActive] = useState(false);
 
   const onClick: React.MouseEventHandler<HTMLDivElement> = (e) => {
@@ -41,9 +34,7 @@ export function Accordion({
         </h3>
         {sponsor && (
           <div>
-            <small className="mb-1.25 block">
-              {i18n.getI18nText("page.tournaments.by", locale)}
-            </small>
+            <small className="mb-1.25 block">{$t("page.tournaments.by")}</small>
             <img
               className="w-50"
               src={allSponsors[sponsor]}

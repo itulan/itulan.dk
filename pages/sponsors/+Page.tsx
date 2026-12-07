@@ -1,13 +1,14 @@
-import { i18n, Links, useCustomPageContext } from "@/index";
+import { Sponsor as SponsorType } from "@/i18n/types";
+import { Links, useCustomPageContext } from "@/index";
 
 export default function Page() {
-  const { locale } = useCustomPageContext();
-  const sponsors = i18n.getI18nText("common.sponsors.*", locale);
+  const { $t } = useCustomPageContext();
+  const sponsors = $t("common.sponsors.*");
 
   return (
     <div className="mx-auto my-37.5 max-w-200 text-center max-[750px]:my-20 max-[750px]:p-3.75">
       <div className="mb-20 text-center max-[750px]:mb-4" data-aos="fade-up">
-        <h1>{i18n.getI18nText("page.sponsors.title", locale)}</h1>
+        <h1>{$t("page.sponsors.title")}</h1>
       </div>
 
       {/* Iterate over the list of sponsors */}
@@ -16,7 +17,6 @@ export default function Page() {
           <Sponsor
             key={sponsor.id || sponsor.name}
             sponsor={sponsor}
-            locale={locale}
             delay={100 * (index + 1)}
           />
         ))
@@ -30,17 +30,8 @@ export default function Page() {
   );
 }
 
-function Sponsor({
-  sponsor,
-  locale,
-  delay,
-}: {
-  sponsor: ReturnType<
-    typeof i18n.getI18nText<"common.sponsors.*", true>
-  >[number];
-  locale: i18n.Locale;
-  delay: number;
-}) {
+function Sponsor({ sponsor, delay }: { sponsor: SponsorType; delay: number }) {
+  const { $t } = useCustomPageContext();
   return (
     <div
       className="mx-auto my-0 box-border w-full max-w-175"
@@ -57,9 +48,7 @@ function Sponsor({
       <div className="box-border px-7.5 py-0 text-center max-[750px]:p-0">
         <p>{sponsor.text}</p>
 
-        <p>
-          {i18n.getI18nText("page.sponsors.interested", locale)(sponsor.link)}
-        </p>
+        <p>{$t("page.sponsors.interested")(sponsor.link)}</p>
       </div>
     </div>
   );

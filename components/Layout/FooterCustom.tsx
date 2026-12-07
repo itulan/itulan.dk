@@ -1,8 +1,9 @@
-import { i18n } from "@/index";
+import { useCustomPageContext } from "@/index";
 
 import LogoWhite from "@assets/img/common/logo_white.png?h=256;512;768;1024&format=webp&as=srcset&imagetools";
 
-export function FooterCustom({ locale }: { locale?: i18n.Locale }) {
+export function FooterCustom() {
+  const { $t } = useCustomPageContext();
   return (
     <footer>
       <hr className="mt-0 mb-4 border-t border-solid border-white" />
@@ -19,29 +20,27 @@ export function FooterCustom({ locale }: { locale?: i18n.Locale }) {
         </div>
         <div>
           <address>
-            {i18n.getI18nText("layout.footer.address.name", locale)}
+            {$t("layout.footer.address.name")}
             <br />
             <em>
-              <small>
-                {i18n.getI18nText("layout.footer.address.partOf", locale)}
-              </small>
+              <small>{$t("layout.footer.address.partOf")}</small>
             </em>
             <br />
-            {i18n.getI18nText("layout.footer.address.studentCouncil", locale)}
+            {$t("layout.footer.address.studentCouncil")}
             <br />
-            {i18n.getI18nText("layout.footer.address.location", locale)}
+            {$t("layout.footer.address.location")}
             <br />
-            {i18n.getI18nText("layout.footer.address.zipCode", locale)}
+            {$t("layout.footer.address.zipCode")}
             <br />
             <br />
-            {i18n.getI18nText("layout.footer.cvr", locale)}
+            {$t("layout.footer.cvr")}
             <br />
             <strong>
               <a
-                href={`mailto:${i18n.getI18nText("layout.footer.email", locale)}`}
+                href={`mailto:${$t("layout.footer.email")}`}
                 className="text-white"
               >
-                {i18n.getI18nText("layout.footer.email", locale)}
+                {$t("layout.footer.email")}
               </a>
             </strong>
           </address>

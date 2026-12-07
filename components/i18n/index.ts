@@ -14,18 +14,17 @@ const locales = {
 export type Locale = keyof typeof locales;
 export const validLocales = Object.keys(locales) as Locale[];
 export const defaultLocale = "en";
+type LocaleData = (typeof locales)[typeof defaultLocale];
+export type Codes = ExpandKey<LocaleLeaf, LocaleData>;
+export type ResolvedCode<Code extends Codes, R extends boolean> =
+  ResolvePath<LocaleLeaf, LocaleData, Code> | (R extends true ? never : null);
 
 const i18n = new I18n(locales, defaultLocale, isLocaleLeaf);
 
-export function getI18nText<
-  Code extends ExpandKey<LocaleLeaf, (typeof locales)[Locale]>,
-  R extends boolean = true,
->(
+export function getI18nText<Code extends Codes, R extends boolean = true>(
   code: Code,
   locale: Locale = defaultLocale,
   required?: R,
-):
-  | ResolvePath<LocaleLeaf, (typeof locales)[typeof defaultLocale], Code>
-  | (R extends true ? never : null) {
+): ResolvedCode<Code, R> {
   return i18n.getText(code, locale, required as true);
 }
