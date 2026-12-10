@@ -6,6 +6,7 @@ import navbarLogo from "@assets/img/common/navbar_logo2.png?format=webp&imagetoo
 import {
   DiscordLogoIcon,
   FacebookLogoIcon,
+  InstagramLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { LanguageSelector } from "./LanguageSelector";
 
@@ -108,7 +109,7 @@ export function Navbar() {
       >
         <div className="flex flex-col items-center overflow-hidden xl:flex-1 xl:flex-row xl:items-center xl:justify-between xl:overflow-visible">
           {/* Navigation Routes */}
-          <ul className="menu menu-vertical xl:menu-horizontal w-full flex-nowrap items-center gap-8 px-0 pt-4 xl:w-auto xl:pt-0">
+          <ul className="menu menu-vertical xl:menu-horizontal w-full flex-nowrap items-center justify-between px-0 pt-4 xl:w-full xl:pt-0">
             {routes.map((route) => {
               const isActive =
                 urlPathname === route.path ||
@@ -118,7 +119,7 @@ export function Navbar() {
                 <li
                   key={route.id}
                   id={`link-${route.id}`}
-                  className="w-full min-w-fit text-center xl:w-min"
+                  className="w-full min-w-fit xl:w-min"
                 >
                   <Links.Link
                     href={route.path}
@@ -127,7 +128,7 @@ export function Navbar() {
                       isActive ? "xl:text-gray" : ""
                     }`}
                   >
-                    <span className="font-retro group-hover:text-secondary relative text-[2rem] leading-none tracking-[2px] uppercase duration-200 motion-safe:transition-all max-xl:group-hover:italic max-xl:group-hover:[text-shadow:4px_4px_0px_#000000] xl:text-[14px] xl:tracking-normal xl:after:absolute xl:after:right-0 xl:after:bottom-0 xl:after:left-0 xl:after:m-auto xl:after:h-0.5 xl:after:w-0 xl:after:bg-white xl:after:duration-200 xl:after:content-[''] motion-safe:xl:after:transition-all">
+                    <span className="font-retro group-hover:text-secondary relative text-center text-[2rem] leading-none tracking-[2px] uppercase duration-200 motion-safe:transition-all max-xl:group-hover:italic max-xl:group-hover:[text-shadow:4px_4px_0px_#000000] xl:text-[14px] xl:tracking-normal xl:after:absolute xl:after:right-0 xl:after:bottom-0 xl:after:left-0 xl:after:m-auto xl:after:h-0.5 xl:after:w-0 xl:after:bg-white xl:after:duration-200 xl:after:content-[''] motion-safe:xl:after:transition-all">
                       {route.name}
                     </span>
                   </Links.Link>
@@ -137,7 +138,7 @@ export function Navbar() {
           </ul>
 
           {/* Social Media Icons */}
-          <ul className="menu menu-horizontal my-4 items-center justify-center px-0 xl:my-0 xl:ml-auto">
+          <ul className="menu menu-horizontal my-4 min-w-max items-center justify-center px-0 xl:my-0">
             {config.links.discord && (
               <li>
                 <a
@@ -148,6 +149,22 @@ export function Navbar() {
                 >
                   <DiscordLogoIcon
                     alt="Discord logo"
+                    size={25}
+                    className="duration-200 group-hover:scale-[1.4] group-hover:filter-[invert(34%)_sepia(90%)_saturate(5228%)_hue-rotate(276deg)_brightness(98%)_contrast(101%)] motion-safe:transition-all"
+                  />
+                </a>
+              </li>
+            )}
+            {config.links.instagram && (
+              <li>
+                <a
+                  href={config.links.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mx-5 p-2 hover:bg-transparent focus:bg-transparent xl:mx-1.25"
+                >
+                  <InstagramLogoIcon
+                    alt="Instagram logo"
                     size={25}
                     className="duration-200 group-hover:scale-[1.4] group-hover:filter-[invert(34%)_sepia(90%)_saturate(5228%)_hue-rotate(276deg)_brightness(98%)_contrast(101%)] motion-safe:transition-all"
                   />
