@@ -11,7 +11,7 @@ export function FooterCustom() {
         <div>
           <br />
           <img
-            className="mx-auto my-0 block h-50 text-center"
+            className="mx-auto my-0 block h-50 w-auto text-center"
             loading="lazy"
             width={481}
             height={1024}
