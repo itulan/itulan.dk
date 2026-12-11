@@ -67,15 +67,17 @@ export function Navbar() {
       <div className="flex items-center">
         <Links.Link
           href="/"
-          tabIndex={1}
+          tabIndex={0}
           onClick={closeMenu}
           className="font-anton mx-4 tracking-[0.2rem] no-underline xl:mx-8"
         >
           <img
             src={navbarLogo}
+            width={318}
+            height={95}
             alt="ITU LAN logo"
             className="h-7.5 w-auto"
-            loading="lazy"
+            loading="eager"
           />
         </Links.Link>
       </div>

@@ -55,12 +55,12 @@ export default function Page() {
                 onClick={() => setSelectedImageIndex(index)}
               >
                 <img
-                  src={image.src}
+                  src={image.srcSet}
                   alt={$t("page.gallery.collection.photoAlt").replace(
                     "%%TITLE%%",
                     image.title,
                   )}
-                  loading="lazy"
+                  loading="eager"
                   className="block aspect-4/3 w-full object-cover"
                 />
                 <figcaption className="font-retro p-3 text-[0.8rem] text-white uppercase">
@@ -75,9 +75,13 @@ export default function Page() {
           <h1 className="mb-8" data-aos="fade-up">
             {$t("page.gallery.collection.notFound.title")}
           </h1>
-          <h3 data-aos="fade-up" data-aos-delay="100">
+          <h2
+            className="my-4 text-[2rem] tracking-[4px]"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
             {$t("page.gallery.collection.notFound.text")}
-          </h3>
+          </h2>
         </div>
       )}
 
@@ -110,7 +114,7 @@ export default function Page() {
           </button>
           <figure className="m-0 max-h-full max-w-full">
             <img
-              src={selectedImage.src}
+              srcSet={selectedImage.srcSet}
               alt={$t("page.gallery.collection.photoAlt").replace(
                 "%%TITLE%%",
                 selectedImage.title,

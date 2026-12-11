@@ -29,9 +29,9 @@ export function Accordion({ tournament }: { tournament: Tournament }) {
         className="hover:text-gray-light mb-10 flex cursor-pointer flex-col transition-all duration-200 hover:transform-[scale(1.1)]"
       >
         <small>{tournament.platform}</small>
-        <h3 className="mt-0 mb-0 text-5xl tracking-[2px] max-[650px]:text-[2rem]">
+        <h2 className="my-0 tracking-[2px] max-[650px]:text-[2rem]">
           {tournament.title}
-        </h3>
+        </h2>
         {sponsor && (
           <div>
             <small className="mb-1.25 block">{$t("page.tournaments.by")}</small>

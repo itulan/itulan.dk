@@ -28,12 +28,12 @@ export default function Page() {
           >
             <span className="mr-4.5 block h-24 shrink-0 basis-24 overflow-hidden rounded-full border-2 border-solid border-white">
               <img
-                src={collection.cover}
+                srcSet={collection.cover}
                 alt={$t("page.gallery.preview").replace(
                   "%%GALLERY%%",
                   collection.title,
                 )}
-                loading="lazy"
+                loading="eager"
                 className="block h-full w-auto object-cover"
               />
             </span>

@@ -13,7 +13,8 @@ export function FooterCustom() {
           <img
             className="mx-auto my-0 block h-50 text-center"
             loading="lazy"
-            height="200px"
+            width={481}
+            height={1024}
             srcSet={LogoWhite}
             alt="ITU LAN logo"
           />

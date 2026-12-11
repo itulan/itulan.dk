@@ -9,16 +9,22 @@ const floors = [
     alt: "ITU 4th floor",
     id: "floor-4",
     srcSet: Floor4,
+    width: 800,
+    height: 500,
   },
   {
     alt: "ITU 3rd floor",
     id: "floor-3",
     srcSet: Floor3,
+    width: 800,
+    height: 500,
   },
   {
     alt: "ITU 2nd floor",
     id: "floor-2",
     srcSet: Floor2,
+    width: 800,
+    height: 500,
   },
 ];
 
@@ -42,9 +48,9 @@ export default function Page() {
         data-aos-delay="200"
       >
         <span className="mb-4">
-          <h3 className='inline tracking-[2px] after:content-["_"] max-[600px]:tracking-[1px]'>
+          <h2 className='my-4 inline text-[2rem] tracking-[2px] after:content-["_"] max-[600px]:tracking-[1px]'>
             {$t("page.tickets.steps.findSeat.title")}
-          </h3>
+          </h2>
         </span>
         <p className="mt-4">{$t("page.tickets.steps.findSeat.text")}</p>
         <div className="floor-wrapper">
@@ -56,9 +62,9 @@ export default function Page() {
       <div className="flex-wrapper relative flex justify-evenly max-[600px]:flex-col">
         <div id="step-two" className="basis-1/1 max-[600px]:mb-2">
           <span className="mb-4">
-            <h3 className='inline tracking-[2px] after:content-["_"] max-[600px]:tracking-[1px]'>
+            <h2 className='my-4 inline text-[2rem] tracking-[2px] after:content-["_"] max-[600px]:tracking-[1px]'>
               {$t("page.tickets.steps.buyTicket.title")}
-            </h3>
+            </h2>
           </span>
           <p className="mt-4">
             <Links.BoxedLink id="inline-link" url="$t('common.ticketUrl')">
@@ -68,9 +74,9 @@ export default function Page() {
         </div>
         <div id="step-three" className="basis-1/1 max-[600px]:mb-2">
           <span className="mb-4">
-            <h3 className='inline tracking-[2px] after:content-["_"] max-[600px]:tracking-[1px]'>
+            <h2 className='my-4 inline text-[2rem] tracking-[2px] after:content-["_"] max-[600px]:tracking-[1px]'>
               {$t("page.tickets.steps.checkIn.title")}
-            </h3>
+            </h2>
           </span>
           <p className="mt-4">{$t("page.tickets.steps.checkIn.text")}</p>
         </div>
@@ -109,14 +115,15 @@ function FloorImage({
 }) {
   return (
     <img
-      width="100%"
+      width={floor.width}
+      height={floor.height}
       id={floor.id}
       srcSet={floor.srcSet}
       data-aos="fade-up"
       data-aos-delay={i * 100}
       data-aos-anchor="#step-one"
       alt={floor.alt}
-      className="not-first:mt-[-20%]"
+      className="w-full not-first:mt-[-20%]"
       loading="lazy"
     />
   );

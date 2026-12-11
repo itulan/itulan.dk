@@ -4,7 +4,9 @@ const galleryFiles = import.meta.glob(
     eager: true,
     import: "default",
     query: {
+      w: "250;500;1000;2000",
       format: "webp",
+      as: "srcset",
     },
   },
 ) as Record<string, string>;
@@ -23,7 +25,7 @@ function titleFromFilename(filename: string) {
 
 export type GalleryCollectionImage = {
   title: string;
-  src: string;
+  srcSet: string;
 };
 
 export type GalleryCollection = {
@@ -37,7 +39,7 @@ export type GalleryCollection = {
 export type GalleryCollections = Record<string, GalleryCollection>;
 
 const collections: GalleryCollections = Object.entries(galleryFiles).reduce(
-  (result: GalleryCollections, [path, src]) => {
+  (result: GalleryCollections, [path, srcSet]) => {
     const match = path.match(/^.*\/gallery_([^/]+)\/([^/]+)$/);
 
     if (!match) {
@@ -59,7 +61,7 @@ const collections: GalleryCollections = Object.entries(galleryFiles).reduce(
 
     result[slug].images.push({
       title: titleFromFilename(filename),
-      src,
+      srcSet,
     });
 
     return result;
@@ -69,7 +71,7 @@ const collections: GalleryCollections = Object.entries(galleryFiles).reduce(
 
 Object.values(collections).forEach((collection) => {
   collection.images.sort((a, b) => a.title.localeCompare(b.title));
-  collection.cover = collection.images[0] && collection.images[0].src;
+  collection.cover = collection.images[0] && collection.images[0].srcSet;
 });
 
 export function getGalleryCollections() {

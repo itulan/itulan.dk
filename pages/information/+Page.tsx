@@ -14,7 +14,7 @@ export default function Page() {
       <div id="top"></div>
       {$t("page.information.subjects.*").map((t, index) => (
         <div className="mb-16" key={index} id={t.id} data-aos="fade-up">
-          <h3>{t.topic}</h3>
+          <h2 className="my-4 text-[2rem] tracking-[4px]">{t.topic}</h2>
           {t.paragraphs}
         </div>
       ))}

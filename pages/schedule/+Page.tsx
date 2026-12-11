@@ -38,9 +38,13 @@ function ScheduleTBA() {
         {$t("page.schedule.comingSoon")}
       </p>
       <em>
-        <h3 data-aos="fade-up" data-aos-delay="300">
+        <h2
+          className="my-4 text-[2rem] tracking-[4px]"
+          data-aos="fade-up"
+          data-aos-delay="300"
+        >
           {$t("page.schedule.tba")}
-        </h3>
+        </h2>
       </em>
     </div>
   );

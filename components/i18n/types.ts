@@ -12,6 +12,8 @@ export type Sponsor = {
   name: string;
   link: string;
   srcSet: string;
+  width: number;
+  height: number;
   alt: string;
   text: string;
 };
@@ -64,6 +66,12 @@ function isSponsor(value: unknown): value is Sponsor {
     typeof value.link === "string" &&
     "srcSet" in value &&
     typeof value.srcSet === "string" &&
+    "width" in value &&
+    typeof value.width === "number" &&
+    value.width > 0 &&
+    "height" in value &&
+    typeof value.height === "number" &&
+    value.height > 0 &&
     "alt" in value &&
     typeof value.alt === "string" &&
     "text" in value &&

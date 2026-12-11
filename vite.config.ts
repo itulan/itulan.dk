@@ -25,8 +25,16 @@ const baseWithOutTrail = rawBase.endsWith("/")
 console.log("Detected hosting at:", hostname + baseWithTrail);
 
 const robots = [
+  // search indexes
   {
-    userAgent: ["Googlebot", "Bingbot", "Applebot", "DuckDuckBot", "Slurp"],
+    userAgent: [
+      "Googlebot",
+      "Bingbot",
+      "Applebot",
+      "DuckDuckBot",
+      "Slurp",
+      "archive.org_bot", // internet archive / wayback machine
+    ],
     allow: ["/"],
   },
   // allow AI to SEARCH site, not train from the data

@@ -37,6 +37,8 @@ function PrimarySponsor({ sponsor }: { sponsor: Sponsor }) {
       <img
         srcSet={sponsor.srcSet}
         alt={sponsor.alt}
+        width={sponsor.width}
+        height={sponsor.height}
         className="z-10 w-7/10 pb-8 max-[750px]:w-6/10"
       />
     </Links.BoxedLink>
@@ -48,6 +50,8 @@ function SecondarySponsors({ sponsor }: { sponsor: Sponsor }) {
     <img
       srcSet={sponsor.srcSet}
       alt={sponsor.alt}
+      width={sponsor.width}
+      height={sponsor.height}
       className="w-25 max-[750px]:mb-8"
     />
   );

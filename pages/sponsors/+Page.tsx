@@ -42,6 +42,8 @@ function Sponsor({ sponsor, delay }: { sponsor: SponsorType; delay: number }) {
         className="z-10 mx-auto my-0 box-border block h-auto w-full px-7.5 py-8 max-[750px]:px-0 max-[750px]:py-4"
         alt={sponsor.alt}
         srcSet={sponsor.srcSet}
+        width={sponsor.width}
+        height={sponsor.height}
         loading="lazy"
       />
 
