@@ -55,7 +55,7 @@ export default function Page() {
                 onClick={() => setSelectedImageIndex(index)}
               >
                 <img
-                  src={image.srcSet}
+                  srcSet={image.srcSet}
                   alt={$t("page.gallery.collection.photoAlt").replace(
                     "%%TITLE%%",
                     image.title,
