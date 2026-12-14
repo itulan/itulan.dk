@@ -17,7 +17,7 @@
         "aos": "^2.3.4",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "vike": "^0.4.271",
+        "vike": "^0.5.1",
         "vike-react": "^0.6.33"
     },
     "devDependencies": {
