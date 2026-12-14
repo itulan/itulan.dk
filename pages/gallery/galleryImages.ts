@@ -4,7 +4,7 @@ const galleryFiles = import.meta.glob(
     eager: true,
     import: "default",
     query: {
-      w: "250;500;1000;2000",
+      w: "250;500;750;1000;1500;2000",
       format: "webp",
       as: "srcset",
     },

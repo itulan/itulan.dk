@@ -33,6 +33,7 @@ export default function Page() {
                   "%%GALLERY%%",
                   collection.title,
                 )}
+                fetchPriority="high"
                 loading="eager"
                 className="block h-full w-auto object-cover"
               />

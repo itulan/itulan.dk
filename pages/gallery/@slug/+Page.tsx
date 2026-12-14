@@ -60,6 +60,7 @@ export default function Page() {
                     "%%TITLE%%",
                     image.title,
                   )}
+                  fetchPriority="high"
                   loading="eager"
                   className="block aspect-4/3 w-full object-cover"
                 />

@@ -73,6 +73,7 @@ export function Navbar() {
         >
           <img
             src={navbarLogo}
+            fetchPriority="high"
             width={318}
             height={95}
             alt="ITU LAN logo"
