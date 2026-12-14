@@ -413,16 +413,17 @@ export default {
       sleeping: "Sleeping is not allowed at ITU.",
       steps: {
         checkIn: {
-          title: "3. Check-in",
           text: "When you arrive, please check-in on the 1st floor. Here you will also receive your exclusive ITU LAN wristband.",
+          title: "3. Check-in",
         },
         buyTicket: {
-          title: "2. Buy Tickets",
+          notPublished: "Tickets are not available yet, come back later~",
           text: "Buy your tickets here",
+          title: "2. Buy Tickets",
         },
         findSeat: {
-          title: "1. Find seat",
           text: "Choose your table and seat number during the booking process. The table number from your booking is final. Ignore any other table numbers than the ones posted on ITU LAN posters on the tables.",
+          title: "1. Find seat",
         },
       },
       title: "Buy Tickets",

@@ -72,7 +72,7 @@ export default function Page() {
                 {$t("page.tickets.steps.buyTicket.text")}
               </Links.BoxedLink>
             ) : (
-              <>{$t("page.tickets.steps.buyTicket.text")}</>
+              <>{$t("page.tickets.steps.buyTicket.notPublished")}</>
             )}
           </p>
         </div>
