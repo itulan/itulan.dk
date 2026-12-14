@@ -67,9 +67,13 @@ export default function Page() {
             </h2>
           </span>
           <p className="mt-4">
-            <Links.BoxedLink id="inline-link" url="$t('common.ticketUrl')">
-              {$t("page.tickets.steps.buyTicket.text")}
-            </Links.BoxedLink>
+            {config.tickets_published ? (
+              <Links.BoxedLink id="inline-link" url={config.links.ticketUrl}>
+                {$t("page.tickets.steps.buyTicket.text")}
+              </Links.BoxedLink>
+            ) : (
+              <>{$t("page.tickets.steps.buyTicket.text")}</>
+            )}
           </p>
         </div>
         <div id="step-three" className="basis-1/1 max-[600px]:mb-2">
