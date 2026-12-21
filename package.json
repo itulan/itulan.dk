@@ -49,7 +49,7 @@
         "stylelint-config-standard": "^41.1.0",
         "tailwindcss": "^4.3.5",
         "typescript": "^6.0.3",
-        "typescript-eslint": "^8.75.0",
+        "typescript-eslint": "^8.76.0",
         "vite": "^8.4.2",
         "vite-bundle-analyzer": "^1.3.9",
         "vite-imagetools": "^12.0.2",
