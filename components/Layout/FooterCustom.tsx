@@ -21,17 +21,18 @@ export function FooterCustom() {
         </div>
         <div>
           <address>
-            {$t("layout.footer.address.name")}
+            {$t("common.organization.name")}
             <br />
             <em>
-              <small>{$t("layout.footer.address.partOf")}</small>
+              <small>{$t("layout.footer.partOf")}</small>
             </em>
             <br />
-            {$t("layout.footer.address.studentCouncil")}
+            {$t("common.organization.parentOrganization.name")}
             <br />
-            {$t("layout.footer.address.location")}
+            {$t("layout.footer.address.streetAddress")}
             <br />
-            {$t("layout.footer.address.zipCode")}
+            {$t("layout.footer.address.postalCode")},{" "}
+            {$t("layout.footer.address.addressLocality")}
             <br />
             <br />
             {$t("layout.footer.cvr")}

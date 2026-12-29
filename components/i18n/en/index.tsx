@@ -5,20 +5,94 @@ import links from "@/config/links";
 import SponsorPdf from "@assets/docs/ITU-LAN-sponsor-folder-S20.pdf?url"; // we want href url
 import sponsors from "./sponsors";
 
+import type { Event, Organization, PostalAddress } from "schema-dts";
+
 const address = {
-  location: "Rued Langgaards Vej 7",
+  "@type": "PostalAddress",
+
+  streetAddress: "Rued Langgaards Vej 7",
+  postalCode: "2300",
+  addressLocality: "København S",
+  addressCountry: "DK",
+} satisfies PostalAddress;
+
+const organization = {
+  "@type": "Organization",
+
+  parentOrganization: {
+    "@type": "Organization",
+    name: "Student Council of IT University of Copenhagen",
+    taxID: "32481809",
+    memberOf: {
+      "@type": "CollegeOrUniversity",
+      name: "IT-University of Copenhagen",
+      address,
+    },
+  },
+
   name: "ITU LAN",
-  partOf: "part of",
-  studentCouncil: "Student Council of IT University of Copenhagen",
-  itu: "IT University of Copenhagen",
-  zipCode: "2300, København S",
-};
+  description:
+    "ITU LAN is an biannual LAN event hosted at the IT University of Copenhagen.",
+  url: "https://itulan.dk",
+  email: "info@itulan.dk",
+  logo: "https://itulan.dk/logo.png",
+} satisfies Organization;
+
+const event = {
+  "@type": "SocialEvent",
+
+  name: "ITULAN Fall",
+  description: organization.description,
+
+  startDate: "2026-10-23T16:00:00+02:00", // ensure is correct!!
+  endDate: "2026-10-25T12:00:00+02:00",
+
+  eventStatus: "https://schema.org/EventScheduled",
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  location: {
+    "@type": "Place",
+    name: organization.parentOrganization.name,
+    address,
+  },
+  image: ["https://itulan.dk/logo.png"],
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Seating Ticket",
+      url: links.ticketUrl,
+      price: "70",
+      priceCurrency: "DKK",
+      availability: "https://schema.org/OnlineOnly",
+    },
+    {
+      "@type": "Offer",
+      name: "Roaming Ticket",
+      url: links.ticketUrl,
+      price: "35",
+      priceCurrency: "DKK",
+      availability: "https://schema.org/OnlineOnly",
+    },
+  ],
+  inLanguage: [
+    {
+      "@type": "Language",
+      name: "Danish",
+    },
+    {
+      "@type": "Language",
+      name: "English",
+    },
+  ],
+  organizer: organization,
+} satisfies Event;
 
 export default {
   common: {
     buttons: {
       close: "Close",
     },
+    event,
+    organization,
     sponsors,
     tournamentDays: ["friday", "saturday"],
     tournaments: [
@@ -47,11 +121,11 @@ export default {
     },
   },
   layout: {
-    description:
-      "ITU LAN is an biannual LAN event hosted at the IT University of Copenhagen.",
+    description: organization.description,
     footer: {
       address,
-      cvr: "CVR NR: 32481809",
+      partOf: "part of",
+      cvr: `CVR NR: ${organization.parentOrganization.taxID}`,
       email: "info@itulan.dk",
     },
     navbar: {
@@ -95,7 +169,7 @@ export default {
       date: "23 - 25 October",
       poweredBy: "powered by",
       schedule: "Schedule",
-      season: "ITULAN Fall",
+      season: event.name,
       tournaments: "Tournaments",
     },
     information: {
@@ -267,11 +341,13 @@ export default {
             <p key={2}>
               You can, however, order food online. Order your food to: <br />
               <br />
-              <b>{address.itu}</b>
+              <b>{organization.parentOrganization.name}</b>
               <br />
-              <b>{address.location}</b>
+              <b>{address.streetAddress}</b>
               <br />
-              <b>{address.zipCode}</b>
+              <b>
+                {address.postalCode}, {address.addressLocality}
+              </b>
             </p>,
           ],
           topic: "Do you provide food and drinks?",
